@@ -1,0 +1,5 @@
+{"type":"book","pair":"BTC-USD","ts_ms":1000,"bids":[[99.99,10.0]],"asks":[[100.01,10.0]]}
+{"type":"trade","pair":"BTC-USD","ts_ms":1100,"price":99.99,"size":8.0,"side":"SELL"}
+{"type":"trade","pair":"BTC-USD","ts_ms":1200,"price":99.99,"size":4.0,"side":"SELL"}
+{"type":"book","pair":"BTC-USD","ts_ms":1300,"bids":[[100.49,10.0]],"asks":[[100.51,10.0]]}
+{"type":"candle","pair":"BTC-USD","ts_ms":1400,"open":100.50,"high":100.70,"low":100.40,"close":100.60,"volume":5.0}

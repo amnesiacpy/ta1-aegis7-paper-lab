@@ -1,4 +1,4 @@
-# Release QC Report — TA-1 AEGIS‑7 v0.4.1
+# Release QC Report — TA-1 AEGIS‑7 v0.4.2
 
 **Release date:** 2026-12-25 UTC  
 **Public artifact:** `ta1-aegis7-paper-lab`, MIT  
@@ -10,7 +10,7 @@
 | Check | Result | Notes |
 |---|---|---|
 | Original archive baseline | `[PASS]` — 209 passed | Run before removing any modules; establishes the private baseline |
-| Sanitized public subset v0.4.1 | `[PASS]` — 184 passed | Local CPython 3.12.14 run with public code, synthetic demo config, CLI/replay tests and packaged-config parity |
+| Sanitized public subset v0.4.2 | `[PASS]` — 185 passed | Local CPython 3.12.14 run with public code, synthetic demo config, CLI/replay/fixture tests and packaged-config parity |
 | MIT ownership/authorization | `[PASS]` | Explicitly authorized by the owner for this sanitized subset |
 | Excluded live/private modules absent | `[PASS]` | Coinbase/Kraken clients, signing, live validation, credentials, LLM, CLI/session/policy files removed |
 | Private strategy configuration absent | `[PASS]` | Original `strategy_config.json` removed and gitignored; synthetic demo fixture only |
@@ -37,6 +37,8 @@ Version 0.4.0 adds the offline recorded-event replay CLI and one test covering
 determinism, input immutability and exclusive output: **182 passed**.
 Version 0.4.1 adds two replay failure-path tests (permissive error reporting,
 strict no-output fail-closed, missing input): **184 passed**.
+Version 0.4.2 adds a bundled hand-written synthetic fixture and reproducibility
+test: **185 passed**.
 Two strategy-dependent assertions
 were changed to use the clearly labeled synthetic demo weights and synthetic
 report-only benchmark; this avoids publishing private parameter values.
@@ -89,4 +91,8 @@ report-only benchmark; this avoids publishing private parameter values.
   installed `doctor` returned `ok=true`, `network_used=false`. Hosted CI on
   release commit `e9760c2`: Python 3.11/3.12 tests and Python 3.12 installed-wheel
   validation all succeeded.
+  Version 0.4.2 local wheel `ta1_aegis7_paper_lab-0.4.2-py3-none-any.whl`
+  (117248 bytes) installed cleanly; installed CLI replayed the bundled five-event
+  fixture: `ok=true`, five events, zero fills/errors. Hosted CI will be recorded
+  after release commit.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.

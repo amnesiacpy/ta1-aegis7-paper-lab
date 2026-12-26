@@ -1,6 +1,6 @@
 # TA-1 AEGIS‑7 — Open Paper & Replay Laboratory
 
-**Codename:** AEGIS‑7 · **Public version:** 0.4.1 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
+**Codename:** AEGIS‑7 · **Public version:** 0.4.2 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
 **Origin:** clean public subset of the private TA-1 v4.1 reference implementation  
 **Status:** public research release; **no live trading; no credentials; no profit claim**
 
@@ -67,7 +67,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-Expected public-suite result for v0.4.1: **184 passed**. Network access is not
+Expected public-suite result for v0.4.2: **185 passed**. Network access is not
 needed for the test suite; it uses deterministic venues, simulated transports,
 and offline event fixtures.
 
@@ -77,7 +77,7 @@ and offline event fixtures.
 python -m ta1 --version
 python -m ta1 doctor
 python -m ta1 demo --output-dir aegis7-demo-run
-python -m ta1 replay path/to/events.jsonl --output new-summary.json
+python -m ta1 replay examples/offline-events.jsonl --output new-summary.json
 python -m ta1 verify-audit path/to/private-audit.jsonl
 ```
 
@@ -99,6 +99,10 @@ event file through the offline `PaperVenue` harness and writes a new summary
 JSON. The input is read-only; an existing output path is refused. `--strict`
 selects strict malformed-event handling. Replay output is research
 infrastructure and never a live-fill or profitability claim.
+
+The bundled [offline-events.jsonl](examples/offline-events.jsonl) fixture is
+hand-written synthetic data for a reproducible first run; see
+[examples/OFFLINE-FIXTURE.md](examples/OFFLINE-FIXTURE.md).
 
 The wheel includes its default demo `risk_config.json`; CI installs the built
 wheel into a clean environment and runs `doctor` outside the source checkout.

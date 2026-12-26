@@ -161,3 +161,16 @@ def test_offline_replay_missing_input_fails_without_creating_output(tmp_path, ca
     result = json.loads(capsys.readouterr().out)
     assert result["ok"] is False and "does not exist" in result["error"]
     assert not target.exists()
+
+
+def test_bundled_synthetic_replay_fixture_is_reproducible(tmp_path, capsys):
+    fixture = ROOT / "examples" / "offline-events.jsonl"
+    before = fixture.read_bytes()
+    target = tmp_path / "fixture-summary.json"
+    assert main(["replay", str(fixture), "--output", str(target)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["ok"] is True and result["events_processed"] == 5 and result["error_count"] == 0
+    summary = json.loads(target.read_text(encoding="utf-8"))
+    assert summary["events_by_type"] == {"book": 2, "trade": 2, "candle": 1}
+    assert summary["fills"] == 0 and summary["steps"] == []
+    assert fixture.read_bytes() == before

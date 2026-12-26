@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.2 — 2026-12-26
+
+- Added clearly labeled hand-written synthetic replay fixture
+  `examples/offline-events.jsonl` with five events and provenance/limits document.
+- README replay command now works out of the box against the bundled fixture.
+- Added a test verifying the fixture processes five events, expected type counts,
+  zero errors/fills without a strategy, and remains unmodified. Suite: **185 passed**.
+- No new execution, network, credential, or live-trading capability.
+
 ## 0.4.1 — 2026-12-26
 
 - Strengthened offline replay failure-path coverage.
