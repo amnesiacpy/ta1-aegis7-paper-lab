@@ -8,7 +8,9 @@ commitment to ship live trading or private exchange adapters.
 - Improve public API documentation and runnable offline replay examples.
 - Add property-based tests for order lifecycle and risk invariants.
 - Add an offline audit verifier demonstration with synthetic tamper cases.
-- Pin dependencies with hashes; generate SBOM and release checksums.
+- ~~Pin dependencies with hashes; generate SBOM and release checksums.~~ v0.2.1
+  adds packaged-config wheel validation; hash-pinned dependencies, SBOM and
+  signed release checksums remain open.
 - ~~Add a minimal credential-free CLI~~ — v0.2.0 adds offline `doctor` and
   read-only audit verification only. Simulation/replay commands remain future work.
 

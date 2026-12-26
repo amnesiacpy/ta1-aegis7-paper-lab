@@ -75,3 +75,9 @@ def test_public_config_remains_fail_closed_to_live():
         pass
     else:
         raise AssertionError("static public config unexpectedly allowed live trading")
+
+
+def test_packaged_default_config_matches_repository_config():
+    root_cfg = json.loads((ROOT / "risk_config.json").read_text(encoding="utf-8"))
+    wheel_cfg = json.loads((ROOT / "ta1" / "data" / "risk_config.json").read_text(encoding="utf-8"))
+    assert wheel_cfg == root_cfg

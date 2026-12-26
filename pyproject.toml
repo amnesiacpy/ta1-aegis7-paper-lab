@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ta1-aegis7-paper-lab"
-version = "0.2.0"
+version = "0.2.1"
 description = "TA-1 AEGIS-7: credential-free deterministic paper trading, replay, risk-gate and audit research laboratory"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,3 +21,6 @@ addopts = "-q"
 
 [tool.setuptools.packages.find]
 include = ["ta1*"]
+
+[tool.setuptools.package-data]
+ta1 = ["data/*.json"]

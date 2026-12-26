@@ -1,6 +1,6 @@
 # TA-1 AEGIS‑7 — Open Paper & Replay Laboratory
 
-**Codename:** AEGIS‑7 · **Public version:** 0.2.0 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
+**Codename:** AEGIS‑7 · **Public version:** 0.2.1 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
 **Origin:** clean public subset of the private TA-1 v4.1 reference implementation  
 **Status:** public research release; **no live trading; no credentials; no profit claim**
 
@@ -67,7 +67,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-Expected public-suite result for v0.2.0: **178 passed**. Network access is not
+Expected public-suite result for v0.2.1: **179 passed**. Network access is not
 needed for the test suite; it uses deterministic venues, simulated transports,
 and offline event fixtures.
 
@@ -85,6 +85,9 @@ hash-chained JSONL file without modifying it; optional `--anchor` accepts a
 trusted 64-hex previous chain head. Exit codes are `0` valid, `1` invalid, `2`
 usage/missing-file error. The CLI has no network, exchange, credential, or
 order-placement commands.
+
+The wheel includes its default demo `risk_config.json`; CI installs the built
+wheel into a clean environment and runs `doctor` outside the source checkout.
 
 ## Research map
 

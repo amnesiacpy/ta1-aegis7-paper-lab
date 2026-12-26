@@ -25,7 +25,7 @@ FORBIDDEN_PUBLIC_FILES = (
 
 def _doctor(risk_config: str | None) -> tuple[int, dict[str, Any]]:
     package_dir = Path(__file__).resolve().parent
-    config_path = Path(risk_config) if risk_config else package_dir.parent / "risk_config.json"
+    config_path = Path(risk_config) if risk_config else package_dir / "data" / "risk_config.json"
     report: dict[str, Any] = {
         "tool": "ta1-aegis7",
         "codename": __codename__,

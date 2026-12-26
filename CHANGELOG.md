@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — 2026-12-26
+
+- Fixed wheel/install packaging: the default risk configuration now ships
+  inside `ta1/data/risk_config.json` so `python -m ta1 doctor` works outside
+  the source checkout.
+- Root demo `risk_config.json` and packaged copy are verified semantically equal.
+- CI now builds the wheel, installs it, and runs `doctor` from outside the checkout.
+- Added one parity regression test; full suite is now **179 passed**.
+
 ## 0.2.0 — 2026-12-26
 
 - Restored a deliberately narrow, credential-free CLI: `ta1 doctor` and
