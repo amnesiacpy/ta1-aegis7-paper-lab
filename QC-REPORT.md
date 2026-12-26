@@ -56,5 +56,7 @@ report-only benchmark; this avoids publishing private parameter values.
 - Wheel install smoke: `[PASS — LOCAL]` built `ta1_aegis7_paper_lab-0.2.1-py3-none-any.whl`,
   installed into a clean target, ran `python -m ta1 doctor` outside the source
   checkout: version 0.2.1, `ok=true`, network unused; packaged config present at
-  `ta1/data/risk_config.json`. Hosted wheel job: `[PENDING]` on new commit.
+  `ta1/data/risk_config.json`. Hosted wheel job: `[PASS]` — GitHub Actions run
+  `51892989101`, Python 3.12 job "Build and validate installed wheel" succeeded;
+  Python 3.11 tests also succeeded.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
