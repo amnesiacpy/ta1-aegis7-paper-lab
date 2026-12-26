@@ -108,6 +108,8 @@ report-only benchmark; this avoids publishing private parameter values.
   trading behavior changed.
 - Pre-live evidence update `efefa9d` recorded the private, credential-isolated
   bounded public-feed shadow observation (177 decisions, zero entries/fills,
-  valid audit) and its limits. Hosted `aegis7-public-ci` succeeded; no runtime
-  behavior or public package contents changed.
+  valid audit) and its limits. An independent read-only `verify-audit --path`
+  run returned exit0 with `ok=true` and `errors=[]` over the four-record shadow
+  chain. Hosted `aegis7-public-ci` succeeded; no runtime behavior or public
+  package contents changed.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.

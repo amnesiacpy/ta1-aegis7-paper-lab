@@ -42,7 +42,7 @@ a reader can reproduce from the public wheel alone.
 | Simulated entry/stop demo | Entry filled, one simulated position closed, stop state `FILLED`, run audit valid | In-memory/simulated venue only |
 | Synthetic pick-off stress | Passed: widened joins, negative markout detection, two-batch circuit breaker, no-trade bucket and alert | Synthetic scenario; not natural market evidence |
 | Public BTC-USD read | Order book and five candles returned without credentials | Public data path only; no private authentication or order endpoint exercised |
-| Bounded public-feed shadow/PaperVenue | 60 s deterministic, credential-isolated session: BTC/ETH/SOL feeds ready, 5336 messages, 0 gaps, 0 reconnects, 177 decisions, audit valid | **0 entries, 0 fills**; no natural strategy entry/exit. Near-miss records came only from a labeled synthetic probe |
+| Bounded public-feed shadow/PaperVenue | 60 s deterministic, credential-isolated session: BTC/ETH/SOL feeds ready, 5336 messages, 0 gaps, 0 reconnects, dropped/parse/listener errors0, one connection, 177 decisions; independent read-only `verify-audit` returned ok=true/errors=[] on the four-record chain | **0 entries, 0 fills**; no natural strategy entry/exit. Near-miss records came only from a labeled synthetic probe |
 | Portable release archive | Fresh credential-excluding ZIP built; source tests from extracted USB copy passed 222 in 18.21 s | Uses existing compatible test runtime; no claim of a self-contained dependency bundle |
 
 The private snapshot's own status report states that it is stage 1 (static), not
