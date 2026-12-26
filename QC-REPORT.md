@@ -68,6 +68,7 @@ report-only benchmark; this avoids publishing private parameter values.
   (116302 bytes) installed cleanly; from outside the checkout, installed
   `doctor` returned `ok=true`, `demo` produced `entry_status=filled`, one
   closed stop position, six valid audit rows, `network_used=false`, and
-  `verify-audit` returned `ok=true`, `mutated=false`. Hosted CI for the release
-  commit will be recorded separately.
+  `verify-audit` returned `ok=true`, `mutated=false`. Hosted CI on release
+  commit `2739fe9`: both Python 3.11 and 3.12 test jobs succeeded; Python 3.12
+  built the wheel and passed the outside-checkout installed `doctor` smoke.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
