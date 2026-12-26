@@ -99,6 +99,7 @@ report-only benchmark; this avoids publishing private parameter values.
   succeeded.
   Version 0.4.3 local wheel `ta1_aegis7_paper_lab-0.4.3-py3-none-any.whl`
   (117245 bytes) installed cleanly; installed `--version` returned 0.4.3 and
-  installed `doctor` returned `ok=true`, `network_used=false`. Hosted CI will
-  be recorded after release.
+  installed `doctor` returned `ok=true`, `network_used=false`. Hosted CI on
+  release commit `860f310`: Python 3.11/3.12 tests and Python 3.12 installed-wheel
+  validation succeeded.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
