@@ -1,6 +1,6 @@
 # TA-1 AEGIS‑7 — Open Paper & Replay Laboratory
 
-**Codename:** AEGIS‑7 · **Public version:** 0.4.0 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
+**Codename:** AEGIS‑7 · **Public version:** 0.4.1 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
 **Origin:** clean public subset of the private TA-1 v4.1 reference implementation  
 **Status:** public research release; **no live trading; no credentials; no profit claim**
 
@@ -67,7 +67,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-Expected public-suite result for v0.4.0: **182 passed**. Network access is not
+Expected public-suite result for v0.4.1: **184 passed**. Network access is not
 needed for the test suite; it uses deterministic venues, simulated transports,
 and offline event fixtures.
 

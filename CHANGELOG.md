@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 — 2026-12-26
+
+- Strengthened offline replay failure-path coverage.
+- Verified permissive replay records malformed events, returns failure status,
+  and writes an honest summary with nonzero `error_count`.
+- Verified `--strict` returns failure and does not create a summary for the
+  malformed event; verified missing input never creates an output file.
+- No new live/network capability. Full suite is now **184 passed**.
+
 ## 0.4.0 — 2026-12-26
 
 - Added `python -m ta1 replay INPUT --output NEW_SUMMARY.json [--strict]`.

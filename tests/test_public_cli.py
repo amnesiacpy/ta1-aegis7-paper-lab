@@ -133,3 +133,31 @@ def test_offline_replay_is_deterministic_read_only_and_exclusive(tmp_path, capsy
     refused = json.loads(capsys.readouterr().out)
     assert refused["ok"] is False and "already exists" in refused["error"]
     assert out1.read_bytes() == saved_before
+
+
+def test_offline_replay_reports_malformed_events_and_strict_fails_closed(tmp_path, capsys):
+    events = [
+        {"type": "trade", "pair": "BTC-USD", "ts_ms": 1000, "price": 0.0, "size": 1.0, "side": "SELL"},
+        {"type": "trade", "pair": "BTC-USD", "ts_ms": 1100, "price": 99.0, "size": 1.0, "side": "SELL"},
+    ]
+    source = tmp_path / "malformed.jsonl"
+    source.write_text("\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8")
+    permissive = tmp_path / "permissive.json"
+    assert main(["replay", str(source), "--output", str(permissive)]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["ok"] is False and result["error_count"] == 1
+    summary = json.loads(permissive.read_text(encoding="utf-8"))
+    assert summary["error_count"] == 1 and summary["errors"][0]["stage"] == "event"
+    strict_out = tmp_path / "strict.json"
+    assert main(["replay", str(source), "--output", str(strict_out), "--strict"]) == 1
+    strict_result = json.loads(capsys.readouterr().out)
+    assert strict_result["ok"] is False and strict_result["error"]
+    assert not strict_out.exists()
+
+
+def test_offline_replay_missing_input_fails_without_creating_output(tmp_path, capsys):
+    target = tmp_path / "never-created.json"
+    assert main(["replay", str(tmp_path / "missing.jsonl"), "--output", str(target)]) == 2
+    result = json.loads(capsys.readouterr().out)
+    assert result["ok"] is False and "does not exist" in result["error"]
+    assert not target.exists()
