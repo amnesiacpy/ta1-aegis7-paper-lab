@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 — 2026-12-26
+
+- Added `python -m ta1 demo --output-dir NEW_DIRECTORY`: a synthetic,
+  deterministic-result, in-memory simulated entry/stop-exit demonstration.
+- Writes `audit.jsonl` and `report.json` only to a new directory; existing paths
+  are refused and verified untouched on refusal.
+- Labels artifacts prominently as synthetic/offline, never live trading or a
+  profit claim. Simulation uses the bundled static public config, no exchange
+  client, no credentials and no network.
+- Added two tests for successful simulation/audit verification and overwrite
+  refusal. Full suite is now **181 passed**.
+
 ## 0.2.1 — 2026-12-26
 
 - Fixed wheel/install packaging: the default risk configuration now ships

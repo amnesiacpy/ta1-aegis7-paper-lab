@@ -1,4 +1,4 @@
-# Release QC Report — TA-1 AEGIS‑7 v0.2.1
+# Release QC Report — TA-1 AEGIS‑7 v0.3.0
 
 **Release date:** 2026-12-25 UTC  
 **Public artifact:** `ta1-aegis7-paper-lab`, MIT  
@@ -10,7 +10,7 @@
 | Check | Result | Notes |
 |---|---|---|
 | Original archive baseline | `[PASS]` — 209 passed | Run before removing any modules; establishes the private baseline |
-| Sanitized public subset v0.2.1 | `[PASS]` — 179 passed | Local CPython 3.12.14 run with only public code, synthetic demo config, CLI tests and packaged-config parity |
+| Sanitized public subset v0.3.0 | `[PASS]` — 181 passed | Local CPython 3.12.14 run with public code, synthetic demo config, CLI tests and packaged-config parity |
 | MIT ownership/authorization | `[PASS]` | Explicitly authorized by the owner for this sanitized subset |
 | Excluded live/private modules absent | `[PASS]` | Coinbase/Kraken clients, signing, live validation, credentials, LLM, CLI/session/policy files removed |
 | Private strategy configuration absent | `[PASS]` | Original `strategy_config.json` removed and gitignored; synthetic demo fixture only |
@@ -30,6 +30,9 @@ offline with deterministic venues, mocked transports and local fixtures.
 Version 0.1.0 passed 171 tests locally and in hosted CI. Version 0.2.0 adds
 seven offline CLI/fail-closed tests and passes **178 tests** locally.
 Version 0.2.1 fixes wheel data packaging and adds one parity test: **179 passed**.
+Version 0.3.0 adds an offline synthetic simulated-execution demo and overwrite
+refusal tests: **181 passed**. Manual smoke: demo wrote a six-row valid audit
+and `verify-audit` returned `ok=true`, `mutated=false`.
 Two strategy-dependent assertions
 were changed to use the clearly labeled synthetic demo weights and synthetic
 report-only benchmark; this avoids publishing private parameter values.
@@ -53,10 +56,18 @@ report-only benchmark; this avoids publishing private parameter values.
 - This remains research software with no demonstrated edge or live readiness.
 - The restored CLI intentionally supports only `doctor` and read-only
   `verify-audit`; it does not place orders or contact a network.
+- `demo` is deterministic in its simulated entry/stop-exit business result, but
+  audit timestamps/hashes naturally vary between runs. It contacts no venue.
 - Wheel install smoke: `[PASS — LOCAL]` built `ta1_aegis7_paper_lab-0.2.1-py3-none-any.whl`,
   installed into a clean target, ran `python -m ta1 doctor` outside the source
   checkout: version 0.2.1, `ok=true`, network unused; packaged config present at
   `ta1/data/risk_config.json`. Hosted wheel job: `[PASS]` — GitHub Actions run
   `51892989101`, Python 3.12 job "Build and validate installed wheel" succeeded;
   Python 3.11 tests also succeeded.
+  Version 0.3.0 local wheel: `ta1_aegis7_paper_lab-0.3.0-py3-none-any.whl`
+  (116302 bytes) installed cleanly; from outside the checkout, installed
+  `doctor` returned `ok=true`, `demo` produced `entry_status=filled`, one
+  closed stop position, six valid audit rows, `network_used=false`, and
+  `verify-audit` returned `ok=true`, `mutated=false`. Hosted CI for the release
+  commit will be recorded separately.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.

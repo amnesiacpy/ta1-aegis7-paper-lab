@@ -81,3 +81,27 @@ def test_packaged_default_config_matches_repository_config():
     root_cfg = json.loads((ROOT / "risk_config.json").read_text(encoding="utf-8"))
     wheel_cfg = json.loads((ROOT / "ta1" / "data" / "risk_config.json").read_text(encoding="utf-8"))
     assert wheel_cfg == root_cfg
+
+
+def test_synthetic_demo_is_offline_and_auditable(tmp_path, capsys):
+    target = tmp_path / "demo-run"
+    assert main(["demo", "--output-dir", str(target)]) == 0
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["ok"] is True
+    assert summary["synthetic"] is True and summary["network_used"] is False and summary["live_trading"] is False
+    assert summary["entry_status"] == "filled"
+    assert summary["stop_triggered"] is True and summary["closed_positions"] == 1
+    assert summary["trades"] == 1 and summary["audit_rows"] > 0 and summary["audit_valid"] is True
+
+
+def test_synthetic_demo_refuses_overwrite_without_mutation(tmp_path, capsys):
+    target = tmp_path / "demo-run"
+    assert main(["demo", "--output-dir", str(target)]) == 0
+    capsys.readouterr()
+    audit_before = (target / "audit.jsonl").read_bytes()
+    report_before = (target / "report.json").read_bytes()
+    assert main(["demo", "--output-dir", str(target)]) == 2
+    refused = json.loads(capsys.readouterr().out)
+    assert refused["ok"] is False and "already exists" in refused["error"]
+    assert (target / "audit.jsonl").read_bytes() == audit_before
+    assert (target / "report.json").read_bytes() == report_before

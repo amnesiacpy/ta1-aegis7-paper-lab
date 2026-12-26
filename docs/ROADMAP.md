@@ -11,8 +11,9 @@ commitment to ship live trading or private exchange adapters.
 - ~~Pin dependencies with hashes; generate SBOM and release checksums.~~ v0.2.1
   adds packaged-config wheel validation; hash-pinned dependencies, SBOM and
   signed release checksums remain open.
-- ~~Add a minimal credential-free CLI~~ — v0.2.0 adds offline `doctor` and
-  read-only audit verification only. Simulation/replay commands remain future work.
+- ~~Add a minimal credential-free CLI~~ — v0.2 adds `doctor`/`verify-audit`;
+  v0.3.0 adds an offline synthetic paper-execution `demo`. Recorded-event
+  replay CLI remains future work.
 
 ## Research questions
 

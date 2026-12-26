@@ -18,8 +18,10 @@ retains that honesty.
   reported in private docs are not claims of this release.
 - Python 3.12.14 on Windows was used for release validation. Other versions
   and operating systems are not claimed as tested.
-- The public CLI is intentionally limited to offline `doctor` and read-only
-  `verify-audit`; it is not a production trading or operations interface.
+- The public CLI is intentionally limited to offline `doctor`, read-only
+  `verify-audit`, and a synthetic paper-execution `demo`. It is not a
+  production trading or operations interface.
+- Demo results are synthetic paper simulations, not live fills or profit evidence.
 
 This is research infrastructure. Do not represent it as a live trading system
 or as having demonstrated returns.
