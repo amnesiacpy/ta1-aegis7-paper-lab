@@ -93,6 +93,7 @@ report-only benchmark; this avoids publishing private parameter values.
   validation all succeeded.
   Version 0.4.2 local wheel `ta1_aegis7_paper_lab-0.4.2-py3-none-any.whl`
   (117248 bytes) installed cleanly; installed CLI replayed the bundled five-event
-  fixture: `ok=true`, five events, zero fills/errors. Hosted CI will be recorded
-  after release commit.
+  fixture: `ok=true`, five events, zero fills/errors. Hosted CI on release commit
+  `a23f051`: Python 3.11/3.12 tests and Python 3.12 installed-wheel validation
+  succeeded.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
