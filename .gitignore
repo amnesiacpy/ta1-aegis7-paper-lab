@@ -1,0 +1,27 @@
+# Runtime and private material — never commit.
+.env
+.env.*
+*.pem
+*.key
+secrets/
+TA1-secrets/
+audit/*.jsonl
+audit/*.jsonl.gz
+audit/checkpoint.json
+state/
+logs/
+runs/
+# Python/build/test artifacts.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+.venv/
+.coverage
+htmlcov/
+build/
+dist/
+.test-tmp/
+# Private strategy configuration is deliberately not published.
+strategy_config.json

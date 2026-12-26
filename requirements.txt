@@ -1,0 +1,4 @@
+# Runtime
+websockets==17.4
+# Test-only
+pytest==9.2.0

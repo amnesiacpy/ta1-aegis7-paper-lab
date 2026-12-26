@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.1.0 — 2026-12-25
+
+- Initial public MIT release under the **TA-1 AEGIS-7** identifier.
+- Derived from the private TA-1 v4.1 reference implementation.
+- Retains deterministic execution/risk contracts, paper venue, replay,
+  calibration, market-data quality, markout/near-miss research, audit chain,
+  checkpoint recovery, rate-limit helpers and their tests.
+- Excludes exchange-private clients/signing, credential loaders, live
+  validation harnesses, LLM trading policy, private strategy weights, raw
+  run artifacts, workstation identifiers, raw logs and private anchors.
+- Replaced private strategy config with a synthetic demo file.
+- Added new public documentation, MIT license and publication/QC records.
+
+### Verification
+
+- Original private archive baseline: **209 passed** in the author's isolated
+  TA-1 environment.
+- Sanitized public subset: **171 passed** using the same Python 3.12.14
+  environment with the synthetic demo configuration. See `QC-REPORT.md`.

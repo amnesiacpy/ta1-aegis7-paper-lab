@@ -1,0 +1,16 @@
+{
+  "weights": {"obi": 0.10, "microprice": 0.20, "trade_flow": 0.30, "trend": 0.40},
+  "score_threshold": 1.0,
+  "toxicity_veto_pctile": 90,
+  "obi_levels": 5,
+  "trade_flow_window_min": 3,
+  "realized_vol_window_min": 30,
+  "trend_window_min": 60,
+  "regime_lookback_days": 7,
+  "feature_history_min": 30,
+  "zscore_window": 120,
+  "target_price_mode": "mid",
+  "take_profit_r": 1.5,
+  "stop_distance_bps": 25.0,
+  "note": "SYNTHETIC DEMO PARAMETERS for exercising the public research API. Not the private strategy configuration and not evidence of an edge."
+}

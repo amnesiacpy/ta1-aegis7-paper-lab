@@ -1,0 +1,106 @@
+# TA-1 AEGIS‑7 — Open Paper & Replay Laboratory
+
+**Codename:** AEGIS‑7 · **Public version:** 0.1.0 · **License:** MIT · **Release date:** 2026-12-25  
+**Origin:** clean public subset of the private TA-1 v4.1 reference implementation  
+**Status:** public research release; **no live trading; no credentials; no profit claim**
+
+> **Risk before signal. Replay before reality. Evidence before adjectives.**
+
+TA-1 AEGIS‑7 is a free, deterministic quantitative research laboratory. It turns
+the execution-safety, paper-trading, replay, calibration and audit contracts
+from the private TA-1 work into an inspectable public Python package that
+requires **no exchange account and no API key**.
+
+## What is included
+
+| Pillar | Modules |
+|---|---|
+| Deterministic execution and risk | `engine.py`, `gates.py`, `state.py`, `venue.py`, `sizing.py`, `models.py`, `deployment.py` |
+| Market data and features | `book.py`, `features.py`, `marketdata.py`, `attribution.py`, `attribution`, `nearmiss.py` |
+| Paper trading and replay | `paper.py`, `replay.py`, `stress.py` |
+| Calibration research | `calibration.py`, `buckets.py`, `config.py` |
+| Tamper-evident audit and recovery | `audit.py`, `recovery.py` |
+| Optional evidence plumbing | `operator.py`, `ws_feed.py`, `ratelimit.py` |
+| Synthetic demo parameters | `examples/demo_strategy_config.json` |
+
+The public subset is intentionally narrower than the private project. See
+[docs/REMOVED-AND-DEFERRED.md](docs/REMOVED-AND-DEFERRED.md).
+
+## What is not included
+
+The following are **not present in this repository and are not promised for a
+future release**:
+
+- Coinbase or Kraken private orders, authentication/signing, or API wrappers;
+- live endpoint validation or tiny-order execution harnesses;
+- credential-loading modules or secret files;
+- LLM trading policy or provider integrations;
+- private strategy weights or the original `strategy_config.json`;
+- real run artifacts, audit anchors, raw workstation logs, or identifiers.
+
+Only the synthetic [demo strategy configuration](examples/demo_strategy_config.json)
+is public. It exists to exercise the API and is not evidence of an edge.
+
+## Safety and research posture
+
+- **No live money path.** The included venue is deterministic `SimVenue` /
+  `PaperVenue`; there are no exchange-private clients to place an order.
+- **No credentials required.** Installation, tests and offline research need
+  no exchange, wallet or LLM keys.
+- **Fail closed.** Ambiguous order outcomes are modeled as `UNKNOWN` and block
+  resubmission; recovery requires reconciliation.
+- **Evidence-aware.** Audit records support hash-chain verification; the docs
+  explain what that can and cannot prove.
+- **No profitability claim.** Paper results and synthetic stress tests are not
+  forecasts. Read [DISCLAIMER.md](DISCLAIMER.md).
+
+## Installation
+
+Requires Python 3.11+ (validated on CPython 3.12.14).
+
+```bash
+git clone https://github.com/amnesiacpy/ta1-aegis7-paper-lab.git
+cd ta1-aegis7-paper-lab
+python -m venv .venv
+# Windows: .venv\Scripts\activate    POSIX: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+Expected public-suite result for v0.1.0: **171 passed**. Network access is not
+needed for the test suite; it uses deterministic venues, simulated transports,
+and offline event fixtures.
+
+## Research map
+
+| Concern | Where to start |
+|---|---|
+| Execution lifecycle, partial fills, stops, emergency handling | `ta1/engine.py`, `ta1/venue.py`, `tests/test_engine.py` |
+| Risk gates and state accounting | `ta1/gates.py`, `ta1/state.py`, `tests/test_gates.py` |
+| Queue-aware paper fills, fees, IOC, replay | `ta1/paper.py`, `ta1/replay.py`, `tests/test_paper_replay.py` |
+| Calibration rules and stress tests | `ta1/calibration.py`, `ta1/stress.py`, `tests/test_calibration.py` |
+| Market-data quality and public-feed handling | `ta1/marketdata.py`, `ta1/ws_feed.py`, `tests/test_ws_feed.py` |
+| Near-miss and markout research | `ta1/nearmiss.py`, `tests/test_ws_feed.py` |
+| Audit hash chain and recovery | `ta1/audit.py`, `ta1/recovery.py`, `tests/test_recovery.py` |
+| Configuration guardrails | `risk_config.json`, `ta1/config.py`, `tests/conftest.py` |
+
+## Public documentation
+
+- [Architecture](docs/ARCHITECTURE.md) — components and evidence flow
+- [Research safety and audit limits](docs/RESEARCH-SAFETY.md)
+- [Removed and deferred capabilities](docs/REMOVED-AND-DEFERRED.md)
+- [Known limitations](docs/KNOWN-LIMITS.md)
+- [Roadmap](docs/ROADMAP.md) — open research/engineering only
+- [QC report](QC-REPORT.md) and [publication gate](PUBLICATION_GATE.md)
+- [Security policy](SECURITY.md) and [disclaimer](DISCLAIMER.md)
+
+## Provenance and license
+
+This public release was prepared by amnesiacpy from the original TA-1 v4.1
+work. The author confirms ownership and authorization to release the sanitized
+subset under the [MIT License](LICENSE). Dependencies retain their own licenses;
+review them before redistribution. No third-party paid/proprietary code is
+included.
+
+**Research software only. No live trading. No financial advice. No guarantee of
+profit or fitness for any trading purpose.**

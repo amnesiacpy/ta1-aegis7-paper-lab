@@ -1,0 +1,120 @@
+{
+  "venue": "coinbase-advanced",
+  "universe": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+  ],
+  "equity_ccy": "USD",
+  "risk_per_trade_pct": 0.5,
+  "vol_target_pct": 25.0,
+  "vol_band_pct": [
+    20,
+    80
+  ],
+  "max_position_pct": 10,
+  "max_exposure_pct": 40,
+  "max_simultaneous_positions": 3,
+  "correlation_buckets": {
+    "major": [
+      "BTC-USD",
+      "ETH-USD"
+    ],
+    "alt": [
+      "SOL-USD"
+    ]
+  },
+  "max_per_bucket": 2,
+  "daily_loss_cap_pct": 2.0,
+  "daily_drawdown_cap_pct": 3.0,
+  "max_consecutive_losses": 3,
+  "cooldown_min_after_2_losses": 60,
+  "max_trades_per_hour": 6,
+  "leverage": 1.0,
+  "derivatives_enabled": false,
+  "flatten_at_session_end": false,
+  "min_listing_age_days": 90,
+  "min_book_depth_usd": 50000,
+  "max_spread_bps": 25,
+  "max_book_share_pct": 1.0,
+  "max_slippage_bps": 8,
+  "slicer_threshold_usd": 2000,
+  "slice_count": 4,
+  "slice_interval_sec": 90,
+  "max_holding_min": 180,
+  "window_hours": 24,
+  "starting_capital": 0.0,
+  "target_report_only": 10000.0,
+  "maker_timeout_sec_base": 20,
+  "calib_min_samples": 30,
+  "calib_batch_days": 7,
+  "calib_t_min_sec": 5,
+  "calib_t_max_sec": 60,
+  "calib_fill_rate_floor": 0.25,
+  "calib_fill_rate_ceiling": 0.6,
+  "calib_near_miss_high": 0.35,
+  "calib_markout_negative_bps": -20,
+  "calib_step_pct": 20,
+  "calib_widened_join_bps": 2,
+  "calib_dedup_window_sec": 120,
+  "calib_require_nonoverlap_batches": true,
+  "maker_fee_bps_assumed": 1.5,
+  "taker_fee_bps_assumed": 2.5,
+  "toxicity_veto_pctile": 90,
+  "ts_divergence_latency_window_sec": 60,
+  "max_unprotected_sec": 5,
+  "stop_exit_timeout_sec": 30,
+  "stop_limit_buffer_bps": 50,
+  "stop_reconcile_min": 5,
+  "emergency_close_interval_sec": 5,
+  "emergency_close_attempts": 12,
+  "api_max_retries": 3,
+  "api_backoff_base_sec": 0.5,
+  "api_backoff_max_sec": 8.0,
+  "api_order_rate_per_sec": 5.0,
+  "api_order_burst": 3,
+  "market_data_max_stale_sec": 10,
+  "market_data_max_ts_divergence_ms": 500,
+  "book_warmup_sec": 30,
+  "risk_reservation_enabled": true,
+  "attribution_enabled": true,
+  "deployment_stage": "static",
+  "shadow_mode_from_stage": true,
+  "deployment_stage_enum": [
+    "static",
+    "historical_replay",
+    "live_shadow",
+    "paper_execution",
+    "min_size_live",
+    "controlled_operation"
+  ],
+  "hash_alg": "sha256",
+  "operator_endpoint_env": "OPERATOR_ENDPOINT_URL",
+  "operator_hmac_env": "OPERATOR_HMAC_KEY",
+  "calib_p3_requires_two_batches_at_tmin": true,
+  "calib_batch_calendar_aligned": true,
+  "regime_factors": {
+    "quiet-trend": 1.5,
+    "quiet-range": 1.0,
+    "violent-range": 0.8,
+    "violent-trend": 0.6
+  },
+  "spread_buckets_bps": [
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      12,
+      25
+    ]
+  ]
+}
