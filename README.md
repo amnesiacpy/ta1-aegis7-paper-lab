@@ -111,6 +111,8 @@ wheel into a clean environment and runs `doctor` outside the source checkout.
 - [Roadmap](docs/ROADMAP.md) — open research/engineering only
 - [QC report](QC-REPORT.md) and [publication gate](PUBLICATION_GATE.md)
 - [Security policy](SECURITY.md) and [disclaimer](DISCLAIMER.md)
+- [Contributing and evidence-first reports](CONTRIBUTING.md) — reproducible
+  counterexamples and challenges to published claims are welcome
 
 ## Provenance and license
 

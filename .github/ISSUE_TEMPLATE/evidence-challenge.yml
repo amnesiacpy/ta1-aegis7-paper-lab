@@ -1,0 +1,41 @@
+name: Challenge a published claim
+description: Show that a claim, QC count, safety property, or limitation is wrong or overstated.
+title: "[Evidence] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for scrutinizing the evidence. Do not include secrets, account data, real IPs, or private audit artifacts."
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.2.1 or full commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Exact claim being challenged
+      description: Quote the README/docs/QC statement and where it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or counterexample
+      description: Minimal synthetic reproduction, test output, or precise reasoning. State whether it was executed.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: What should the docs/tests/code say or test instead?
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Public-safety check
+      options:
+        - label: I removed credentials, personal data, private weights, real addresses, and raw private logs.
+          required: true

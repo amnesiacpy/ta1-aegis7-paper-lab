@@ -1,0 +1,47 @@
+name: Reproducible research-software defect
+description: Report a deterministic bug or safety-invariant violation in the offline public core.
+title: "[Bug] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Research software only: do not include exchange credentials, private strategy weights, or personal data."
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python and OS
+      placeholder: CPython 3.12.x on Windows/Linux
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal synthetic reproduction
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior and safety property
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Public-safety check
+      options:
+        - label: My reproduction contains no credentials, personal data, private weights, real addresses, or raw private logs.
+          required: true

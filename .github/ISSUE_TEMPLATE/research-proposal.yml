@@ -1,0 +1,32 @@
+name: Offline research or safety proposal
+description: Propose a reproducible paper/replay/calibration experiment or safety property.
+title: "[Research] "
+labels: []
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question or safety property
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Proposed offline method and falsifiable acceptance criteria
+      description: Explain how results could disconfirm the hypothesis and why no live funds/credentials are required.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data provenance and licensing
+      description: Use synthetic or redistributable inputs; do not upload private recordings or runtime evidence.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Public scope
+      options:
+        - label: This proposal requires no live order placement, credentials, LLM trading policy, or proprietary weights.
+          required: true
+        - label: I understand research results are not profit claims and will report negative/null results honestly.
+          required: true
