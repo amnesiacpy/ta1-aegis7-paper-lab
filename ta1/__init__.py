@@ -6,5 +6,5 @@ credential loaders, live-order validation, LLM trading policy, and private
 strategy weights. It is research software, not financial advice.
 """
 
-__version__ = "0.4.2"
+__version__ = "0.4.3"
 __codename__ = "AEGIS-7"

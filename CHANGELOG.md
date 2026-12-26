@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3 — 2026-12-26
+
+- Added an automated release-consistency test tying package `__version__`,
+  `pyproject.toml`, CHANGELOG heading, README public version and QC report title.
+- Prevents accidental metadata drift; no runtime or trading behavior changed.
+- Full suite is now **186 passed**.
+
 ## 0.4.2 — 2026-12-26
 
 - Added clearly labeled hand-written synthetic replay fixture
