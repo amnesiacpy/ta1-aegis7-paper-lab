@@ -105,3 +105,31 @@ def test_synthetic_demo_refuses_overwrite_without_mutation(tmp_path, capsys):
     assert refused["ok"] is False and "already exists" in refused["error"]
     assert (target / "audit.jsonl").read_bytes() == audit_before
     assert (target / "report.json").read_bytes() == report_before
+
+
+def test_offline_replay_is_deterministic_read_only_and_exclusive(tmp_path, capsys):
+    events = [
+        {"type": "book", "pair": "BTC-USD", "ts_ms": 1000, "bids": [[99.99, 10.0]], "asks": [[100.01, 5.0]]},
+        {"type": "trade", "pair": "BTC-USD", "ts_ms": 1100, "price": 100.01, "size": 1.0, "side": "BUY"},
+        {"type": "candle", "pair": "BTC-USD", "ts_ms": 1200, "open": 100.0, "high": 100.3, "low": 99.9, "close": 100.2, "volume": 3.0},
+    ]
+    source = tmp_path / "events.jsonl"
+    source.write_text("\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8")
+    before = source.read_bytes()
+    out1, out2 = tmp_path / "summary1.json", tmp_path / "summary2.json"
+    assert main(["replay", str(source), "--output", str(out1)]) == 0
+    first = json.loads(capsys.readouterr().out)
+    assert first["ok"] is True and first["events_processed"] == 3 and first["error_count"] == 0
+    assert first["input_mutated"] is False and first["network_used"] is False
+    saved = json.loads(out1.read_text(encoding="utf-8"))
+    assert saved["schema"] == "ta1.replay.summary.v1" and saved["events_by_type"] == {"book": 1, "trade": 1, "candle": 1}
+    assert saved["steps"] == [] and saved["fills"] == 0
+    assert main(["replay", str(source), "--output", str(out2)]) == 0
+    capsys.readouterr()
+    assert out1.read_bytes() == out2.read_bytes()
+    assert source.read_bytes() == before
+    saved_before = out1.read_bytes()
+    assert main(["replay", str(source), "--output", str(out1)]) == 2
+    refused = json.loads(capsys.readouterr().out)
+    assert refused["ok"] is False and "already exists" in refused["error"]
+    assert out1.read_bytes() == saved_before

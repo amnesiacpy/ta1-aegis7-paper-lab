@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26
+
+- Added `python -m ta1 replay INPUT --output NEW_SUMMARY.json [--strict]`.
+- Replays recorded or synthetic event files through the deterministic offline
+  `PaperVenue` research harness; the input is read-only.
+- Refuses existing output paths and uses exclusive creation. Output is a
+  research summary, not evidence of live fills or profitability.
+- Supports JSONL/JSON-array inputs and optional strict malformed-event handling.
+- Added a test covering event processing, deterministic byte-identical output,
+  input immutability, and overwrite refusal. Full suite is now **182 passed**.
+
 ## 0.3.0 — 2026-12-26
 
 - Added `python -m ta1 demo --output-dir NEW_DIRECTORY`: a synthetic,

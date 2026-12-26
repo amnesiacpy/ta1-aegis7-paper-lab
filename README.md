@@ -1,6 +1,6 @@
 # TA-1 AEGIS‑7 — Open Paper & Replay Laboratory
 
-**Codename:** AEGIS‑7 · **Public version:** 0.3.0 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
+**Codename:** AEGIS‑7 · **Public version:** 0.4.0 · **License:** MIT · **Initial release:** 2026-12-25 · **Offline CLI:** 2026-12-26  
 **Origin:** clean public subset of the private TA-1 v4.1 reference implementation  
 **Status:** public research release; **no live trading; no credentials; no profit claim**
 
@@ -67,7 +67,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-Expected public-suite result for v0.3.0: **181 passed**. Network access is not
+Expected public-suite result for v0.4.0: **182 passed**. Network access is not
 needed for the test suite; it uses deterministic venues, simulated transports,
 and offline event fixtures.
 
@@ -77,6 +77,7 @@ and offline event fixtures.
 python -m ta1 --version
 python -m ta1 doctor
 python -m ta1 demo --output-dir aegis7-demo-run
+python -m ta1 replay path/to/events.jsonl --output new-summary.json
 python -m ta1 verify-audit path/to/private-audit.jsonl
 ```
 
@@ -92,6 +93,12 @@ entry and stop exit, then writes `audit.jsonl` and `report.json` to a new
 directory. It refuses an existing path. Artifacts are explicitly labeled
 **synthetic/offline**, are not live fills, and are not evidence of profitability.
 Verify the produced chain with `verify-audit`.
+
+`replay` deterministically processes a recorded or synthetic JSONL/JSON-array
+event file through the offline `PaperVenue` harness and writes a new summary
+JSON. The input is read-only; an existing output path is refused. `--strict`
+selects strict malformed-event handling. Replay output is research
+infrastructure and never a live-fill or profitability claim.
 
 The wheel includes its default demo `risk_config.json`; CI installs the built
 wheel into a clean environment and runs `doctor` outside the source checkout.

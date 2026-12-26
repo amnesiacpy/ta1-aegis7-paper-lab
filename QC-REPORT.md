@@ -1,4 +1,4 @@
-# Release QC Report — TA-1 AEGIS‑7 v0.3.0
+# Release QC Report — TA-1 AEGIS‑7 v0.4.0
 
 **Release date:** 2026-12-25 UTC  
 **Public artifact:** `ta1-aegis7-paper-lab`, MIT  
@@ -10,7 +10,7 @@
 | Check | Result | Notes |
 |---|---|---|
 | Original archive baseline | `[PASS]` — 209 passed | Run before removing any modules; establishes the private baseline |
-| Sanitized public subset v0.3.0 | `[PASS]` — 181 passed | Local CPython 3.12.14 run with public code, synthetic demo config, CLI tests and packaged-config parity |
+| Sanitized public subset v0.4.0 | `[PASS]` — 182 passed | Local CPython 3.12.14 run with public code, synthetic demo config, CLI/replay tests and packaged-config parity |
 | MIT ownership/authorization | `[PASS]` | Explicitly authorized by the owner for this sanitized subset |
 | Excluded live/private modules absent | `[PASS]` | Coinbase/Kraken clients, signing, live validation, credentials, LLM, CLI/session/policy files removed |
 | Private strategy configuration absent | `[PASS]` | Original `strategy_config.json` removed and gitignored; synthetic demo fixture only |
@@ -33,6 +33,8 @@ Version 0.2.1 fixes wheel data packaging and adds one parity test: **179 passed*
 Version 0.3.0 adds an offline synthetic simulated-execution demo and overwrite
 refusal tests: **181 passed**. Manual smoke: demo wrote a six-row valid audit
 and `verify-audit` returned `ok=true`, `mutated=false`.
+Version 0.4.0 adds the offline recorded-event replay CLI and one test covering
+determinism, input immutability and exclusive output: **182 passed**.
 Two strategy-dependent assertions
 were changed to use the clearly labeled synthetic demo weights and synthetic
 report-only benchmark; this avoids publishing private parameter values.
@@ -58,6 +60,9 @@ report-only benchmark; this avoids publishing private parameter values.
   `verify-audit`; it does not place orders or contact a network.
 - `demo` is deterministic in its simulated entry/stop-exit business result, but
   audit timestamps/hashes naturally vary between runs. It contacts no venue.
+- `replay` runs only the offline paper harness on caller-supplied events. A
+  zero-error replay proves the harness processed the input; it does not validate
+  the provenance or truth of recorded market data.
 - Wheel install smoke: `[PASS — LOCAL]` built `ta1_aegis7_paper_lab-0.2.1-py3-none-any.whl`,
   installed into a clean target, ran `python -m ta1 doctor` outside the source
   checkout: version 0.2.1, `ok=true`, network unused; packaged config present at
@@ -71,4 +76,9 @@ report-only benchmark; this avoids publishing private parameter values.
   `verify-audit` returned `ok=true`, `mutated=false`. Hosted CI on release
   commit `2739fe9`: both Python 3.11 and 3.12 test jobs succeeded; Python 3.12
   built the wheel and passed the outside-checkout installed `doctor` smoke.
+  Version 0.4.0 local wheel: `ta1_aegis7_paper_lab-0.4.0-py3-none-any.whl`
+  (117148 bytes) installed cleanly. From outside checkout, installed `replay`
+  processed 3 synthetic events, 0 errors/fills, `ok=true`, `network_used=false`,
+  `input_mutated=false`; two independent outputs were byte-identical and input
+  SHA-256 was unchanged. Hosted CI for the release commit is recorded separately.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.

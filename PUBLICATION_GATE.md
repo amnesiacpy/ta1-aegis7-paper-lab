@@ -1,4 +1,4 @@
-# Publication Gate — TA-1 AEGIS‑7 v0.3.0
+# Publication Gate — TA-1 AEGIS‑7 v0.4.0
 
 **Decision:** APPROVED for public MIT release as a credential-free research
 laboratory on 2026-12-25.
@@ -13,10 +13,11 @@ laboratory on 2026-12-25.
 - [x] Raw docs, logs, run artifacts, anchors and workstation identifiers excluded.
 - [x] MIT license present with 2026 amnesiacpy copyright.
 - [x] Public disclaimer states no live trading, no profit guarantee, no financial advice.
-- [x] Sanitized suite passes locally: 181 tests (including offline demo/refusal tests).
+- [x] Sanitized suite passes locally: 182 tests (including replay determinism/immutability/refusal).
 - [x] Restored CLI is offline-only: `doctor` and read-only `verify-audit`.
 - [x] Packaged default risk config included for wheel installs.
 - [x] Synthetic demo is offline-only, refuses overwrite, and is labeled not live/profit evidence.
+- [x] Replay CLI is offline, read-only on input, exclusive-create on output, no order/network capability.
 - [ ] Live-money validation — deliberately not planned for this repository.
 
 Any future proposal to add live execution, credentials, signing, proprietary

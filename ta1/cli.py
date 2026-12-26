@@ -18,6 +18,7 @@ from .calibration import bootstrap_params
 from .config import ConfigError, load_risk_config
 from .deployment import DeploymentError, live_trading_allowed, validate_stage
 from .engine import ExecutionEngine
+from .replay import ReplayError, run_replay
 from .state import RiskState
 from .venue import SimVenue
 
@@ -138,6 +139,43 @@ def _sim_demo(output_dir: str) -> tuple[int, dict[str, Any]]:
         return 1, summary
 
 
+def _replay_file(input_path: str, output_path: str, strict: bool = False) -> tuple[int, dict[str, Any]]:
+    """Replay user-supplied recorded/synthetic events offline; never mutate input."""
+    source = Path(input_path)
+    target = Path(output_path)
+    result: dict[str, Any] = {
+        "tool": "ta1-aegis7", "version": __version__, "operation": "offline-recorded-replay",
+        "live_trading": False, "network_used": False, "ok": False,
+    }
+    if not source.is_file():
+        result["error"] = "input event file does not exist or is not a regular file"
+        return 2, result
+    if target.exists():
+        result["error"] = "output path already exists; refusing to overwrite"
+        return 2, result
+    try:
+        before = source.read_bytes()
+        summary = run_replay(source, record_steps=False, strict=strict)
+        unchanged = source.read_bytes() == before
+        ok = unchanged and int(summary.get("error_count", 0)) == 0
+        enriched = dict(summary)
+        enriched.update(input_file=str(source), input_mutated=not unchanged, strict=strict)
+        # Exclusive create prevents accidentally destroying a prior research result.
+        with target.open("x", encoding="utf-8", newline="\n") as handle:
+            json.dump(enriched, handle, indent=2, sort_keys=True, default=str)
+            handle.write("\n")
+        result.update(
+            ok=ok, input_file=str(source), output_file=str(target), input_mutated=not unchanged,
+            events_processed=summary.get("events_processed"), events_total=summary.get("events_total"),
+            events_by_type=summary.get("events_by_type"), error_count=summary.get("error_count", 0),
+            fills=summary.get("fills"), pnl_usd=summary.get("pnl_usd"), summary_schema=summary.get("schema"),
+        )
+        return (0 if ok else 1), result
+    except (OSError, ValueError, ReplayError) as exc:
+        result["error"] = f"{type(exc).__name__}: {exc}"
+        return (1 if strict else 2), result
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ta1",
@@ -152,6 +190,10 @@ def _parser() -> argparse.ArgumentParser:
     verify.add_argument("--anchor", default=GENESIS, help="expected previous chain head (64 lowercase hex)")
     demo = commands.add_parser("demo", help="write a labeled synthetic offline simulation and audit (no network)")
     demo.add_argument("--output-dir", default="aegis7-demo-run", help="new directory to create; existing paths are refused")
+    replay = commands.add_parser("replay", help="deterministically replay recorded/synthetic events offline to a new summary JSON")
+    replay.add_argument("path", help="input JSONL or JSON-array event file (read-only)")
+    replay.add_argument("--output", required=True, help="new summary JSON path; existing paths are refused")
+    replay.add_argument("--strict", action="store_true", help="stop/raise on first malformed event")
     return parser
 
 
@@ -165,8 +207,10 @@ def main(argv: list[str] | None = None) -> int:
             code, report = 2, {"ok": False, "error": "--anchor must be exactly 64 hex characters"}
         else:
             code, report = _verify_audit(args.path, anchor)
-    else:
+    elif args.command == "demo":
         code, report = _sim_demo(args.output_dir)
+    else:
+        code, report = _replay_file(args.path, args.output, strict=args.strict)
     print(json.dumps(report, indent=2, sort_keys=True))
     return code
 

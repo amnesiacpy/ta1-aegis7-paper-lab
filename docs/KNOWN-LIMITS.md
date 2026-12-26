@@ -19,9 +19,11 @@ retains that honesty.
 - Python 3.12.14 on Windows was used for release validation. Other versions
   and operating systems are not claimed as tested.
 - The public CLI is intentionally limited to offline `doctor`, read-only
-  `verify-audit`, and a synthetic paper-execution `demo`. It is not a
+  `verify-audit`, synthetic paper `demo`, and offline `replay`. It is not a
   production trading or operations interface.
 - Demo results are synthetic paper simulations, not live fills or profit evidence.
+- Replay proves deterministic processing of supplied events, not that data
+  provenance is authentic or that any strategy has an edge.
 
 This is research infrastructure. Do not represent it as a live trading system
 or as having demonstrated returns.
