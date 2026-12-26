@@ -102,4 +102,8 @@ report-only benchmark; this avoids publishing private parameter values.
   installed `doctor` returned `ok=true`, `network_used=false`. Hosted CI on
   release commit `860f310`: Python 3.11/3.12 tests and Python 3.12 installed-wheel
   validation succeeded.
+- Post-release documentation commit `168d64d` added the public pre-live
+  validation gate and linked it from README/ROADMAP. Local tests exited0,
+  redaction scan clean, and hosted `aegis7-public-ci` succeeded. No runtime or
+  trading behavior changed.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
