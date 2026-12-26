@@ -106,4 +106,8 @@ report-only benchmark; this avoids publishing private parameter values.
   validation gate and linked it from README/ROADMAP. Local tests exited0,
   redaction scan clean, and hosted `aegis7-public-ci` succeeded. No runtime or
   trading behavior changed.
+- Pre-live evidence update `efefa9d` recorded the private, credential-isolated
+  bounded public-feed shadow observation (177 decisions, zero entries/fills,
+  valid audit) and its limits. Hosted `aegis7-public-ci` succeeded; no runtime
+  behavior or public package contents changed.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
