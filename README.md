@@ -126,6 +126,8 @@ wheel into a clean environment and runs `doctor` outside the source checkout.
 - [Research safety and audit limits](docs/RESEARCH-SAFETY.md)
 - [Removed and deferred capabilities](docs/REMOVED-AND-DEFERRED.md)
 - [Known limitations](docs/KNOWN-LIMITS.md)
+- [Pre-live validation gate](docs/PRE-LIVE-VALIDATION.md) — sandbox evidence,
+  open gaps and why green tests do not approve live capital
 - [Direct dependency inventory](docs/DEPENDENCIES.md)
 - [Roadmap](docs/ROADMAP.md) — open research/engineering only
 - [QC report](QC-REPORT.md) and [publication gate](PUBLICATION_GATE.md)

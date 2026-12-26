@@ -8,6 +8,9 @@ commitment to ship live trading or private exchange adapters.
 - Improve public API documentation and runnable offline replay examples.
 - Add property-based tests for order lifecycle and risk invariants.
 - Add an offline audit verifier demonstration with synthetic tamper cases.
+- Documented the pre-live validation gate separately from reproducible public
+  evidence; closing the remaining venue/replay/recovery gaps is research work,
+  not authorization to trade.
 - ~~Pin dependencies with hashes; generate SBOM and release checksums.~~ v0.2.1
   adds packaged-config wheel validation; hash-pinned dependencies, SBOM and
   signed release checksums remain open.
