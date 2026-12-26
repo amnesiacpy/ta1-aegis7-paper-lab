@@ -1,4 +1,4 @@
-# Release QC Report — TA-1 AEGIS‑7 v0.1.0
+# Release QC Report — TA-1 AEGIS‑7 v0.2.0
 
 **Release date:** 2026-12-25 UTC  
 **Public artifact:** `ta1-aegis7-paper-lab`, MIT  
@@ -10,7 +10,7 @@
 | Check | Result | Notes |
 |---|---|---|
 | Original archive baseline | `[PASS]` — 209 passed | Run before removing any modules; establishes the private baseline |
-| Sanitized public subset | `[PASS]` — 171 passed | Local run with only public code and synthetic demo configuration; GitHub Actions also passed on Ubuntu Python 3.11 and 3.12 |
+| Sanitized public subset v0.2.0 | `[PASS]` — 178 passed | Local CPython 3.12.14 run with only public code, synthetic demo config and the new offline CLI tests |
 | MIT ownership/authorization | `[PASS]` | Explicitly authorized by the owner for this sanitized subset |
 | Excluded live/private modules absent | `[PASS]` | Coinbase/Kraken clients, signing, live validation, credentials, LLM, CLI/session/policy files removed |
 | Private strategy configuration absent | `[PASS]` | Original `strategy_config.json` removed and gitignored; synthetic demo fixture only |
@@ -27,7 +27,9 @@ LLM-policy and session tests. Those test modules were removed together with the
 capabilities they covered. Twelve public test modules remain and execute
 offline with deterministic venues, mocked transports and local fixtures.
 
-The sanitized suite passed **171 tests**. Two strategy-dependent assertions
+Version 0.1.0 passed 171 tests locally and in hosted CI. Version 0.2.0 adds
+seven offline CLI/fail-closed tests and passes **178 tests** locally.
+Two strategy-dependent assertions
 were changed to use the clearly labeled synthetic demo weights and synthetic
 report-only benchmark; this avoids publishing private parameter values.
 
@@ -48,4 +50,6 @@ report-only benchmark; this avoids publishing private parameter values.
   Ubuntu Python 3.11/3.12 if available.
 - Public WebSocket networking was not exercised.
 - This remains research software with no demonstrated edge or live readiness.
+- The restored CLI intentionally supports only `doctor` and read-only
+  `verify-audit`; it does not place orders or contact a network.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.

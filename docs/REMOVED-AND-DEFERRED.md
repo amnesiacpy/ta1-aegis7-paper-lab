@@ -14,7 +14,7 @@ separately reviewed and announced**—not as a promise in this MIT release.
 | Original private strategy weights/config | Withheld; synthetic demo file only |
 | Private audit anchors, real shadow runs, real replay logs, workstation paths and raw logs | Not shipped |
 | Original prose specifications, prompt templates and private operator runbooks | Not published; replaced by public research documentation |
-| Original CLI that exposed live/shadow commands | Not shipped in v0.1 |
+| Original CLI that exposed live/shadow commands | Not shipped; v0.2 restores only an offline `doctor` and read-only `verify-audit` CLI |
 
 ## Why remove rather than merely disable?
 

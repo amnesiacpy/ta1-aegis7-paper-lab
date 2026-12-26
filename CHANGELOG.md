@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 — 2026-12-26
+
+- Restored a deliberately narrow, credential-free CLI: `ta1 doctor` and
+  `ta1 verify-audit PATH`. Both are local and offline.
+- `doctor` validates the bundled static spot-only posture and refuses a
+  live-stage config, derivatives, leverage other than 1.0, or any
+  exchange-private module present beside the public package.
+- `verify-audit` verifies a JSONL hash chain read-only, supports an optional
+  trusted anchor, and returns distinct success/invalid/usage exit statuses.
+- Added seven public CLI and fail-closed tests; full suite is now **178 passed**.
+- No live/network execution commands, credentials, signing, LLM policy, or
+  proprietary weights were added.
+
 ## 0.1.0 — 2026-12-25
 
 - Initial public MIT release under the **TA-1 AEGIS-7** identifier.
