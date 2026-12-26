@@ -80,5 +80,6 @@ report-only benchmark; this avoids publishing private parameter values.
   (117148 bytes) installed cleanly. From outside checkout, installed `replay`
   processed 3 synthetic events, 0 errors/fills, `ok=true`, `network_used=false`,
   `input_mutated=false`; two independent outputs were byte-identical and input
-  SHA-256 was unchanged. Hosted CI for the release commit is recorded separately.
+  SHA-256 was unchanged. Hosted CI on release commit `cf9502b`: Python 3.11 and
+  3.12 tests succeeded; the Python 3.12 installed-wheel validation succeeded.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
