@@ -45,6 +45,26 @@ a reader can reproduce from the public wheel alone.
 | Bounded public-feed shadow/PaperVenue | 60 s deterministic, credential-isolated session: BTC/ETH/SOL feeds ready, 5336 messages, 0 gaps, 0 reconnects, dropped/parse/listener errors0, one connection, 177 decisions; independent read-only `verify-audit` returned ok=true/errors=[] on the four-record chain | **0 entries, 0 fills**; no natural strategy entry/exit. Near-miss records came only from a labeled synthetic probe |
 | Portable release archive | Fresh credential-excluding ZIP built; source tests from extracted USB copy passed 222 in 18.21 s | Uses existing compatible test runtime; no claim of a self-contained dependency bundle |
 
+### What the zero-entry shadow actually recorded
+
+The private `decisions.jsonl` contains 177 rows: 59 each for BTC-USD, ETH-USD
+and SOL-USD. Every row had `action=skip`, `qty=0.0`, `stop_price=null`, and
+regime `quiet-range`. Reasons were:
+
+| Reason | Decisions | Share |
+|---|---:|---:|
+| Feature history warming up | 87 | 49.2% |
+| Score below threshold | 79 | 44.6% |
+| Volatility outside band | 11 | 6.2% |
+
+The observed event-clock offset was about 1.6 seconds and timestamp checks were
+disabled. Both are latency/data-quality caveats, not evidence of an edge.
+Repeat offline `sim-demo` again filled an entry and closed a simulated trade
+with stop state `FILLED` and audit valid; repeat synthetic `pickoff-stress`
+again passed all 60 attempts/two-batch checks. Repeating the same filtered
+shadow or synthetic stress is not a substitute for natural entries, venue
+integration or out-of-sample validation.
+
 The private snapshot's own status report states that it is stage 1 (static), not
 a validated live trading system. A checkpoint README prediction, a small sample
 or a simulated demo is not evidence for a particular return.
