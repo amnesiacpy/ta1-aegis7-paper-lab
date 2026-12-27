@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only TA-1 AEGIS-7 public paper demo.">
+  <title>TA-1 AEGIS-7 | Public Paper Demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">QUANTITATIVE RESEARCH · PUBLIC DEMO</p>
+        <h1>TA-1 AEGIS-7</h1>
+        <p class="subtitle">Market data and audit observability</p>
+      </div>
+      <span class="pill">READ-ONLY · NO KEYS · NO ORDERS</span>
+    </header>
+
+    <div class="notice">
+      <strong>Research software only.</strong> This hosted viewer reads unauthenticated Kraken Spot data. It does not run the strategy, maintain a simulated portfolio, connect to an exchange account, or submit orders.
+    </div>
+
+    <section aria-labelledby="market-heading">
+      <div class="section-head">
+        <h2 id="market-heading">Kraken Spot market snapshot</h2>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <div id="market" class="grid" aria-live="polite"><article class="card">Loading public market data…</article></div>
+      <p id="market-status" class="muted">Waiting for the first snapshot.</p>
+    </section>
+
+    <section aria-labelledby="state-heading">
+      <h2 id="state-heading">Paper-mode state</h2>
+      <div class="grid status-grid">
+        <article class="card"><span class="label">Mode</span><strong id="mode">PAPER_SIMULATED</strong></article>
+        <article class="card"><span class="label">Hosted strategy</span><strong id="strategy">Not running</strong></article>
+        <article class="card"><span class="label">Portfolio</span><strong id="portfolio">Not running</strong></article>
+        <article class="card"><span class="label">Order submission</span><strong>Disabled</strong></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="cvar-heading">
+      <h2 id="cvar-heading">Historical tail-risk measurements</h2>
+      <article class="card">
+        <p id="cvar-status" class="muted">Loading measurement status…</p>
+        <div id="cvar-assets" class="grid compact-grid"></div>
+      </article>
+    </section>
+
+    <section aria-labelledby="audit-heading">
+      <h2 id="audit-heading">Persistent audit ledger</h2>
+      <article class="card">
+        <p id="audit-status" class="muted">Checking chain integrity…</p>
+        <ol id="audit-tail" class="audit-list"></ol>
+      </article>
+    </section>
+
+    <footer>
+      TA-1 AEGIS-7 v0.5.2 research engine · Kraken public Spot API · <a href="/health">Health endpoint</a>
+    </footer>
+  </main>
+</body>
+</html>

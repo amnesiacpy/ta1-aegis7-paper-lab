@@ -18,7 +18,7 @@ def test_sizing_vol_scaling_never_up_and_caps(cfg):
     q100 = size(1000, 100, 90, 100.0, cfg, 10_000)
     q5 = size(1000, 100, 90, 5.0, cfg, 10_000)
     assert q25 == pytest.approx(0.5)
-    assert q100 == pytest.approx(0.25)  # 0.5x scaling
+    assert q100 == pytest.approx(0.125)  # 0.125x scaling; no artificial 50% floor
     assert q5 == pytest.approx(q25)  # k clipped at 1.0; never scales up
     # position cap: 10% of 1000 / 100 = 1.0
     assert size(1000, 100, 99.99, 25.0, cfg, 10_000) <= 1.0 + 1e-12
@@ -120,3 +120,8 @@ def test_entry_allowed_gate_conditions(cfg, strategy_cfg):
     assert not entry_allowed(2.0, 50, 30, cfg, strategy_cfg, 10, False).allow  # spread
     assert not entry_allowed(2.0, 50, 5, cfg, strategy_cfg, 90, False).allow  # toxicity veto
     assert not entry_allowed(2.0, 50, 5, cfg, strategy_cfg, 10, True).allow  # no-trade bucket
+
+
+def test_sizing_fails_closed_when_volatility_missing(cfg):
+    assert size(1000, 100, 90, 0.0, cfg, 10_000) == 0.0
+    assert size(1000, 100, 90, -1.0, cfg, 10_000) == 0.0

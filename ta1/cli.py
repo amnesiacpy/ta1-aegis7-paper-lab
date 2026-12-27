@@ -24,7 +24,7 @@ from .venue import SimVenue
 
 
 FORBIDDEN_PUBLIC_FILES = (
-    "coinbase.py", "kraken.py", "kraken_live_validate.py", "live_validate.py",
+    "coinbase.py", "kraken_live_validate.py", "live_validate.py",
     "credentials.py", "llm.py", "session.py", "policy.py",
 )
 
@@ -39,7 +39,7 @@ def _doctor(risk_config: str | None) -> tuple[int, dict[str, Any]]:
         "mode": "offline-public-research",
         "network_used": False,
         "live_trading_allowed": None,
-        "exchange_private_modules_present": [name for name in FORBIDDEN_PUBLIC_FILES if (package_dir / name).exists()],
+        "exchange_live_order_modules_present": [name for name in FORBIDDEN_PUBLIC_FILES if (package_dir / name).exists()],
         "ok": False,
     }
     try:
@@ -54,8 +54,8 @@ def _doctor(risk_config: str | None) -> tuple[int, dict[str, Any]]:
         if cfg.derivatives_enabled or float(cfg.leverage) != 1.0:
             raise DeploymentError("public research posture requires spot-only, leverage 1.0")
         report["live_trading_allowed"] = False
-        if report["exchange_private_modules_present"]:
-            raise DeploymentError("exchange-private modules must not be present in this public release")
+        if report["exchange_live_order_modules_present"]:
+            raise DeploymentError("live order modules must not be present in this offline CLI release")
         report["ok"] = True
         return 0, report
     except (ConfigError, DeploymentError, OSError, ValueError) as exc:

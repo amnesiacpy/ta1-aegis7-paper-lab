@@ -119,3 +119,13 @@ promise of returns; losses and fees can consume it.
 
 If evidence is missing, conflicting or unreproducible, the correct result is to
 remain offline/paper and report the gap.
+
+
+## 5. v0.5.2 engineering changes (2026-12-27)
+
+The next hardening pass adds Spot private read signing, validate-only order checking,
+Futures demo-only private reads, aligned covariance, block-bootstrap intervals,
+tail-risk stress functions and an evidence-gated allocation decision. These are
+unit-tested offline only. The live gate remains NO-GO. See `LIVE-READINESS-STATUS.md`
+for the exact distinction between implemented software and outstanding venue,
+strategy and operational evidence.

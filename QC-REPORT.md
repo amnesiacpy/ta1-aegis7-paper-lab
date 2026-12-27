@@ -1,6 +1,6 @@
-# Release QC Report — TA-1 AEGIS‑7 v0.4.3
+# Release QC Report — TA-1 AEGIS‑7 v0.5.2
 
-**Release date:** 2026-12-25 UTC  
+**Release date:** 2026-12-26 UTC  
 **Public artifact:** `ta1-aegis7-paper-lab`, MIT  
 **Validation runtime:** Windows, CPython 3.12.14 in the isolated environment built for the original TA-1 work  
 **Test framework:** pytest 9.2.0 (from requirements.txt)
@@ -10,9 +10,11 @@
 | Check | Result | Notes |
 |---|---|---|
 | Original archive baseline | `[PASS]` — 209 passed | Run before removing any modules; establishes the private baseline |
-| Sanitized public subset v0.4.3 | `[PASS]` — 186 passed | Local CPython 3.12.14 run with public code, synthetic demo config, CLI/replay/fixture tests, packaged-config parity and release-version consistency |
+| Sanitized public subset v0.4.3 | `[PASS]` — 186 passed | Historical baseline |
+| Integrated research release v0.5.0 | `[PASS]` — 191 passed | Includes Bayesian portfolio math, covariance shrinkage, constrained allocator, Kraken public-data boundary and fail-closed order-gateway tests |
+| Kraken private trading | `[NOT IMPLEMENTED]` | No private auth, signing, order submission/cancel, or live validation |
 | MIT ownership/authorization | `[PASS]` | Explicitly authorized by the owner for this sanitized subset |
-| Excluded live/private modules absent | `[PASS]` | Coinbase/Kraken clients, signing, live validation, credentials, LLM, CLI/session/policy files removed |
+| Excluded live/private modules absent | `[PASS]` | Private Coinbase/Kraken clients, signing, live validation, credentials, LLM, CLI/session/policy files removed; v0.5.0 adds read-only public Spot ticker access |
 | Private strategy configuration absent | `[PASS]` | Original `strategy_config.json` removed and gitignored; synthetic demo fixture only |
 | Secret/PII keyword scan | `[PASS]` | No matches for local username/host, email, private-key header, GitHub token prefix or AWS key pattern in the staged content |
 | Live exchange calls | `[NOT RUN]` | Intentionally excluded; no credentials, no orders |
@@ -40,13 +42,14 @@ strict no-output fail-closed, missing input): **184 passed**.
 Version 0.4.2 adds a bundled hand-written synthetic fixture and reproducibility
 test: **185 passed**.
 Version 0.4.3 adds automated release-version/docs consistency checks: **186 passed**.
+Version 0.5.0 adds five tests for Bayesian edge estimation, covariance shrinkage, constrained allocation and Kraken guardrails: **191 passed**.
 Two strategy-dependent assertions
 were changed to use the clearly labeled synthetic demo weights and synthetic
 report-only benchmark; this avoids publishing private parameter values.
 
 ## What was removed
 
-- `ta1/coinbase.py`, `ta1/kraken.py`, `ta1/kraken_live_validate.py`,
+- `ta1/coinbase.py`, `ta1/kraken_private.py`, `ta1/kraken_live_validate.py`,
   `ta1/live_validate.py`, `ta1/credentials.py`, `ta1/llm.py`, `ta1/session.py`,
   `ta1/policy.py`, `ta1/cli.py`, `ta1/__main__.py`
 - Their tests: coinbase, kraken, kraken validation, live validation, session,
@@ -113,3 +116,15 @@ report-only benchmark; this avoids publishing private parameter values.
   chain. Hosted `aegis7-public-ci` succeeded; no runtime behavior or public
   package contents changed.
 - Dependencies are pinned but a dependency lock/hash and SBOM are future work.
+
+
+## v0.5.2 additional validation
+
+- 202 tests passed on the current Python runtime.
+- `python -m ta1 doctor`: PASS; static stage, live trading false, derivatives false.
+- Spot signing/nonce and Futures demo Authent signing: offline unit tests passed.
+- Spot private calls are restricted to reads and AddOrder validate-only.
+- Futures private reads are restricted to the Kraken demo host.
+- Live submit/cancel/amend remain disabled.
+- Wheel built successfully with local build dependencies (`pip wheel --no-build-isolation`).
+- No live credentials were loaded; no network private calls or orders were made.

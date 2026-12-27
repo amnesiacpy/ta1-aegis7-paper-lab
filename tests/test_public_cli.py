@@ -18,7 +18,7 @@ def test_doctor_reports_static_offline_posture(capsys):
     assert report["deployment_stage"] == "static"
     assert report["live_trading_allowed"] is False
     assert report["network_used"] is False
-    assert report["exchange_private_modules_present"] == []
+    assert report["exchange_live_order_modules_present"] == []
 
 
 def test_doctor_refuses_live_stage_config(tmp_path, capsys):

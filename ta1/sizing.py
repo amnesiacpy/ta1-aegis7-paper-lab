@@ -14,7 +14,11 @@ def size(equity: float, entry: float, stop: float, realized_vol: float, cfg, dep
     if risk_per_unit < 1e-9:
         return 0.0
     base = equity * cfg.risk_per_trade_pct / 100.0 / risk_per_unit
-    k = min(1.0, max(0.5, cfg.vol_target_pct / max(realized_vol, 1e-9)))
+    # Fail closed on missing/invalid volatility. Never impose a 50% sizing floor:
+    # in a volatility shock the multiplier must be allowed to approach zero.
+    if realized_vol <= 0:
+        return 0.0
+    k = min(1.0, max(0.0, cfg.vol_target_pct / realized_vol))
     q = base * k
     q = min(q, cfg.max_position_pct / 100.0 * equity / entry)
     q = min(q, cfg.max_book_share_pct / 100.0 * max(depth_usd, 0.0) / entry)

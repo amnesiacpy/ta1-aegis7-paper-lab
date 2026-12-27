@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.5.2 — live-readiness hardening (not live-authorized)
+
+- Added Kraken Spot authenticated read-only REST client with monotonic nonce and HMAC-SHA512 signing.
+- Added Spot AddOrder validation-only (`validate=true`) path; actual submit/cancel/amend remain hard-disabled.
+- Added Kraken Futures REST Authent signing and demo-host-only account/order/position read client; production host is rejected.
+- Added timestamp-intersection covariance, moving-block bootstrap mean-return interval, tail-risk/CVaR and scenario stress helpers.
+- Added evidence-gated allocation authority requiring OOS, regime, natural-fill, venue, recovery, kill-switch, audit-anchor, security-review and human-approval evidence.
+- Fixed volatility sizing so risk scaling has no artificial 50% floor and fails closed on missing volatility.
+- This release does not enable live order placement and does not validate profitability.
+
+
+## 0.5.1 — 2026-12-26
+
+- Added credential-free Kraken Spot public OHLC/Ticker collection for BTC, ETH and SOL.
+- Added normalized hourly/daily candle CSVs, incomplete-candle exclusion, UTC manifest and SHA-256 provenance.
+- Added descriptive return, realized-volatility, tail-loss, drawdown, intrabar-range, volume and cross-asset-correlation analysis.
+- Added mocked collector/analytics tests. Network collection is opt-in; no credentials, private endpoints or orders are used.
+- This environment could not resolve Kraken's API host, so no live market observations are claimed or fabricated.
+
+
+## 0.5.0 — 2026-12-26
+
+- Added Bayesian posterior edge estimation with cost-aware conservative fractional Kelly sizing.
+- Added pairwise covariance estimation with diagonal shrinkage and constrained long-only portfolio allocation.
+- Added isolated Kraken Spot/Futures endpoint registry and an opt-in unauthenticated Spot ticker client.
+- Added a fail-closed Kraken order gateway: private authentication and all order submission remain disabled.
+- Added deterministic tests for posterior behavior, covariance shrinkage, allocation caps and venue guardrails.
+- This is a research/paper integration milestone, not live-trading approval or profitability evidence.
+
 ## 0.4.3 — 2026-12-26
 
 - Added an automated release-consistency test tying package `__version__`,

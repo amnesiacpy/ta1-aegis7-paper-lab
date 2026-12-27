@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #131c30;
+  --line: #263653;
+  --muted: #9aabc5;
+  --green: #48d6a0;
+  --amber: #ffc76b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #182746, var(--bg) 60%);
+  color: #edf3ff;
+  font: 15px/1.55 system-ui, sans-serif;
+}
+main { max-width: 1100px; margin: auto; padding: 32px 20px; }
+.hero, .section-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.eyebrow { color: var(--green); font-weight: 700; letter-spacing: .12em; font-size: 12px; }
+h1 { margin: 4px 0; font-size: clamp(32px, 6vw, 48px); }
+h2 { margin: 30px 0 14px; font-size: 19px; }
+.subtitle, .muted, footer { color: var(--muted); }
+.pill { border: 1px solid #267c61; color: var(--green); border-radius: 30px; padding: 8px 12px; font-size: 12px; }
+.notice { background: #302719; border: 1px solid #75572b; color: #ffe0a6; padding: 14px 16px; border-radius: 12px; margin: 24px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.status-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.compact-grid { margin-top: 12px; }
+.card { background: linear-gradient(145deg, #17243c, #111a2c); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
+.label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.price { font-size: 27px; font-weight: 700; margin: 8px 0; overflow-wrap: anywhere; }
+.metrics { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+button { background: #234d77; color: #fff; border: 0; padding: 10px 15px; border-radius: 9px; font-weight: 600; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+a { color: #8fc7ff; }
+.ok { color: var(--green); }
+.warning { color: var(--amber); }
+.audit-list { padding-left: 20px; }
+.audit-list li { margin: 8px 0; overflow-wrap: anywhere; }
+footer { font-size: 12px; margin-top: 30px; }
