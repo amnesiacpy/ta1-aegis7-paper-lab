@@ -234,6 +234,12 @@ OrderIntent → VenueOrder/Fill → Position → Outcome/Label → Calibration/R
   otherwise a canonical lossless normalized form plus hash is stored.
 - **DO-061.** External anchoring is required for deployed audit files; a local hash chain
   alone cannot prevent suffix truncation or whole-file replacement.
+- **DO-062 — Claim boundary.** The local `ta1.audit` chain is tamper-evident for records
+  present when verified, but it is NOT by itself truncation-resistant (tail removal or
+  whole-file replacement is possible). No truncation-resistance, complete-history, or
+  immutable-against-tail-deletion claim is permitted unless a verified external tail anchor
+  exists with recorded identifier, timestamp, and proof. Otherwise evidence MUST state
+  "local chain verified; no external tail anchor".
 
 ### 2.10 Ontology governance and versioning
 
@@ -798,8 +804,11 @@ funding); performance by asset, regime, month, volatility/liquidity bucket; cali
 - **ST-083 — Phase 0 questions.** Phase 0 pre-registration addresses exactly two validity
   questions, neither of which is a strategy-performance test:
   1. **Reproduction:** does the v0.5.2 environment reproduce its documented behaviour
-     (tests on exact pins, deterministic replay, 0-entry/0-fill shadow outcome) from
-     pinned artifacts?
+     from pinned artifacts? A zero-entry/zero-fill replay requires the original raw inputs,
+     configuration, risk/strategy config, and code version. If any of these are missing,
+     the replay status MUST be `BLOCKED_MISSING_ARTIFACTS`; the outcome must not be
+     reconstructed, inferred, or fabricated. Passing the test suite alone is not a replay
+     reproduction.
   2. **Measurement validity:** can the data and benchmark pipeline produce valid,
      point-in-time, leakage-controlled comparisons on the development/calibration period?
 - **ST-084 — No implicit edge claim.** Passing Phase 0 establishes only environment
@@ -808,6 +817,10 @@ funding); performance by asset, regime, month, volatility/liquidity bucket; cali
 - **ST-085 — Provisional thresholds.** All numeric thresholds are provisional policy gates
   until calibrated on the development/calibration period and then frozen; they are not
   scientific guarantees, and none is currently met.
+
+Operational companion documents on the readiness branch:
+`AEGIS-7-PHASE-0-PREREGISTRATION-v1.0.md` (two-question protocol, artifacts, BLOCKED rules)
+and `AEGIS-7-READINESS-PLAN-v1.0.md` (prioritized workstreams, owners, blockers, gates).
 
 Threshold harmonization (proposed; provisional):
 
@@ -1109,6 +1122,12 @@ Incident severity (proposed):
   proves ledger head existed at a point in time (defends against truncation/replacement).
 - **OB-022.** The standalone verifier and core CLI verify must remain compatible; schema
   changes include compatibility tests.
+- **OB-023 — Claim boundary.** The local hash chain is tamper-evident for existing records
+  when verified but is NOT, by itself, truncation-resistant. No truncation-resistance,
+  complete-history, or immutable-against-tail-deletion claim may be made unless a verified
+  external tail anchor exists and its identifier/timestamp/proof are recorded. Evidence
+  states anchor status explicitly; absent an anchor, record "local chain verified; no
+  external tail anchor". (See DO-062.)
 
 ### 10.5 Runbooks, drills, review
 
@@ -1208,7 +1227,7 @@ model/calibration drift; incident; operator/kill-switch activation; approval exp
 
 | Stage | Scope | Exit evidence |
 | --- | --- | --- |
-| D0 Baseline integrity | Pinned environment (`websockets==17.4`); exact-pin CI; replay determinism; reproduce the documented zero-entry/zero-fill shadow outcome | CI report, replay diff, manifest |
+| D0 Baseline integrity | Pinned environment (`websockets==17.4`); exact-pin CI; replay determinism; reproduce the documented zero-entry/zero-fill shadow outcome **only if original inputs/config/code are present; otherwise record `BLOCKED_MISSING_ARTIFACTS`** | CI report, replay diff or BLOCKED artifact list, manifest, anchor status |
 | D1 Research sandbox | Intelligence layers; no order endpoints | Experiment reports; leakage sentinels pass |
 | D2 Paper trading | E3 fills; ≥90 days and pre-registered sample thresholds (or written untestable statement); §7 thresholds | Paper report, calibration, capacity, stress suite |
 | D3 Shadow live-read-only | Live data, no orders; E3 calibrated against live touch | Sim-vs-shadow slippage within threshold; fill-model residuals |
@@ -1235,6 +1254,24 @@ model/calibration drift; incident; operator/kill-switch activation; approval exp
   be aligned with the tighter draft pilot ceilings (daily loss ≤ 0.50%, high-water drawdown
   ≤ 2.0%) before any live activation.
 - **DP-052.** Any reset or de-risking release requires review and a recorded reason.
+
+### 11.4.3 Future profit retention and reinvestment preference (policy only — not implemented)
+
+- **DP-060.** The account owner's stated preference is that, in some future approved live
+  programme, **50% of realized net profit be retained (set aside) and 50% reinvested**.
+  This is recorded as an accounting/allocation preference only; it is not implemented, not
+  an auto-transfer, and not a guarantee of returns.
+- **DP-061.** It applies only after Gate F approval and a separately signed accounting
+  policy. "Realized net profit" is realized trading profit less all fees, funding,
+  slippage, and applicable taxes/charges over a defined realized period; unrealized gains,
+  deposits, and reinvested principal are not profit. If realized net profit is zero or
+  negative, no transfer/distribution is made.
+- **DP-062.** Reinvestment MUST NOT breach hard risk limits or the approved capital cap;
+  risk authority and Gate F caps override the 50% preference. No automatic transfer,
+  sweep, smart contract, or scheduled movement is authorized. Any future implementation
+  requires written approval, audit trail, legal/tax review, and paper/UAT testing first.
+- **DP-063.** The preference creates no entitlement, no profit target, and no expectation;
+  it may be amended or withdrawn. Until activated it is 100% paper and no money moves.
 
 ### 11.5 Current deployment status (verified, 2026-12-27)
 

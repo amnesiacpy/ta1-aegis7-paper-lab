@@ -238,7 +238,9 @@ protocol is locked and hashed. Phase 0 pre-registration addresses two validity q
 only: (1) reproduction of documented v0.5.2 behaviour from pinned artifacts; (2) validity
 of point-in-time, leakage-controlled data and benchmark pipelines on the calibration
 period. Passing Phase 0 is not evidence of a profitable edge. These rules are normative in
-spec v1.2 §7.10 (ST-081–ST-085).
+spec v1.2 §7.10 (ST-081–ST-085). Operational details are in
+`AEGIS-7-PHASE-0-PREREGISTRATION-v1.0.md` and the prioritized workstreams are in
+`AEGIS-7-READINESS-PLAN-v1.0.md`.
 
 ---
 
