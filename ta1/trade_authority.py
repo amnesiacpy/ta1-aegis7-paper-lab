@@ -1,6 +1,7 @@
 """Evidence-gated allocation authority. Defaults to NO-GO; never submits venue orders."""
 from __future__ import annotations
 from dataclasses import dataclass, field
+from math import isfinite
 from typing import Mapping
 
 
@@ -40,7 +41,69 @@ class EvidencePolicy:
     max_cvar_95: float = 0.05
 
 
+_COUNT_FIELDS = ("oos_trade_count", "oos_fold_count", "natural_fills")
+_METRIC_FIELDS = (
+    "positive_fold_fraction", "net_expectancy", "bootstrap_lower_bound",
+    "worst_regime_expectancy", "max_drawdown", "cvar_95",
+)
+_FLAG_FIELDS = (
+    "venue_contract_tests_passed", "restart_reconciliation_passed",
+    "kill_switch_drill_passed", "external_anchor_verified",
+    "security_review_passed", "human_approval_recorded",
+)
+
+
+def _finite_number(value: object) -> bool:
+    """Reject bools, strings, NaN and infinities in evidence/policy numbers."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return isfinite(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
+def _input_errors(e: EvidenceSnapshot, p: EvidencePolicy) -> list[str]:
+    errors = []
+    for name in _COUNT_FIELDS:
+        value = getattr(e, name)
+        if type(value) is not int or value < 0:
+            errors.append(f"invalid evidence count: {name}")
+    for name in _METRIC_FIELDS:
+        if not _finite_number(getattr(e, name)):
+            errors.append(f"invalid evidence metric: {name}")
+    if _finite_number(e.positive_fold_fraction) and not 0.0 <= e.positive_fold_fraction <= 1.0:
+        errors.append("out-of-range evidence metric: positive_fold_fraction")
+    for name in ("max_drawdown", "cvar_95"):
+        value = getattr(e, name)
+        if _finite_number(value) and value < 0.0:
+            errors.append(f"out-of-range evidence metric: {name}")
+    for name in _FLAG_FIELDS:
+        if type(getattr(e, name)) is not bool:
+            errors.append(f"invalid evidence flag: {name}")
+
+    for name in ("min_oos_trades", "min_oos_folds", "min_natural_fills"):
+        value = getattr(p, name)
+        if type(value) is not int or value < 0:
+            errors.append(f"invalid evidence policy count: {name}")
+    if not _finite_number(p.min_positive_fold_fraction) or not 0.0 <= p.min_positive_fold_fraction <= 1.0:
+        errors.append("invalid evidence policy metric: min_positive_fold_fraction")
+    for name in ("max_drawdown", "max_cvar_95"):
+        value = getattr(p, name)
+        if not _finite_number(value) or value < 0.0:
+            errors.append(f"invalid evidence policy metric: {name}")
+    return errors
+
+
 def evaluate_evidence(e: EvidenceSnapshot, p: EvidencePolicy = EvidencePolicy()) -> AuthorityDecision:
+    if not isinstance(e, EvidenceSnapshot):
+        return AuthorityDecision(False, ("invalid evidence snapshot type",), "NO_GO")
+    if not isinstance(p, EvidencePolicy):
+        return AuthorityDecision(False, ("invalid evidence policy type",), "NO_GO")
+    invalid_inputs = _input_errors(e, p)
+    if invalid_inputs:
+        return AuthorityDecision(False, tuple(invalid_inputs), "NO_GO")
+
     reasons = []
     if e.oos_trade_count < p.min_oos_trades: reasons.append("insufficient out-of-sample trades")
     if e.oos_fold_count < p.min_oos_folds: reasons.append("insufficient walk-forward folds")

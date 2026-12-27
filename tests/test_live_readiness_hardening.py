@@ -10,7 +10,29 @@ from ta1.kraken_futures import (
 )
 from ta1.portfolio import block_bootstrap_mean, covariance_matrix_aligned
 from ta1.portfolio_risk import tail_risk, stress_scenarios
-from ta1.trade_authority import EvidenceSnapshot, evaluate_evidence
+from ta1.trade_authority import EvidencePolicy, EvidenceSnapshot, evaluate_evidence
+
+
+def passing_evidence(**overrides):
+    values = {
+        "oos_trade_count": 264,
+        "oos_fold_count": 12,
+        "positive_fold_fraction": 0.75,
+        "net_expectancy": 0.01,
+        "bootstrap_lower_bound": 0.001,
+        "worst_regime_expectancy": 0.001,
+        "max_drawdown": 0.10,
+        "cvar_95": 0.02,
+        "natural_fills": 100,
+        "venue_contract_tests_passed": True,
+        "restart_reconciliation_passed": True,
+        "kill_switch_drill_passed": True,
+        "external_anchor_verified": True,
+        "security_review_passed": True,
+        "human_approval_recorded": True,
+    }
+    values.update(overrides)
+    return EvidenceSnapshot(**values)
 
 
 def test_spot_signature_matches_documented_algorithm():
@@ -100,3 +122,59 @@ def test_trade_authority_defaults_no_go():
     decision=evaluate_evidence(EvidenceSnapshot())
     assert not decision.allowed and decision.status == "NO_GO"
     assert "insufficient natural fills" in decision.reasons
+
+
+def test_complete_valid_evidence_is_only_eligible_for_separate_review():
+    decision = evaluate_evidence(passing_evidence())
+    assert decision.allowed
+    assert decision.status == "ELIGIBLE_FOR_SEPARATE_REVIEW"
+
+
+@pytest.mark.parametrize("field", [
+    "positive_fold_fraction", "net_expectancy", "bootstrap_lower_bound",
+    "worst_regime_expectancy", "max_drawdown", "cvar_95",
+])
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_nonfinite_evidence_metric_cannot_pass_authority(field, value):
+    decision = evaluate_evidence(passing_evidence(**{field: value}))
+    assert not decision.allowed
+    assert decision.status == "NO_GO"
+    assert f"invalid evidence metric: {field}" in decision.reasons
+
+
+@pytest.mark.parametrize("field,value", [
+    ("positive_fold_fraction", 1.01),
+    ("positive_fold_fraction", -0.01),
+    ("max_drawdown", -0.01),
+    ("cvar_95", -0.01),
+])
+def test_out_of_range_evidence_metric_cannot_pass_authority(field, value):
+    decision = evaluate_evidence(passing_evidence(**{field: value}))
+    assert not decision.allowed
+    assert decision.status == "NO_GO"
+    assert f"out-of-range evidence metric: {field}" in decision.reasons
+
+
+def test_non_boolean_approval_flag_cannot_pass_authority():
+    decision = evaluate_evidence(passing_evidence(external_anchor_verified="true"))
+    assert not decision.allowed
+    assert "invalid evidence flag: external_anchor_verified" in decision.reasons
+
+
+def test_invalid_evidence_policy_cannot_grant_authority():
+    decision = evaluate_evidence(
+        passing_evidence(), EvidencePolicy(min_positive_fold_fraction=float("nan"))
+    )
+    assert not decision.allowed
+    assert "invalid evidence policy metric: min_positive_fold_fraction" in decision.reasons
+
+
+@pytest.mark.parametrize("evidence,policy,reason", [
+    (None, EvidencePolicy(), "invalid evidence snapshot type"),
+    (passing_evidence(), None, "invalid evidence policy type"),
+])
+def test_invalid_evidence_or_policy_object_cannot_grant_authority(evidence, policy, reason):
+    decision = evaluate_evidence(evidence, policy)
+    assert not decision.allowed
+    assert decision.status == "NO_GO"
+    assert reason in decision.reasons
