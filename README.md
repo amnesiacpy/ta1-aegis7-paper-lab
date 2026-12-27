@@ -32,7 +32,7 @@ The public subset is intentionally narrower than the private project. See
 
 The following are **not implemented or approved**:
 
-- Kraken private authentication/signing, authenticated account reads, order submission/cancellation or live order lifecycle;
+- production order submission/cancel/amend, a live order lifecycle, a Kraken `Venue` adapter, or a KDUS U.S. futures adapter;
 - live endpoint validation or tiny-order execution harnesses;
 - credential-loading modules or secret files;
 - LLM trading policy or provider integrations;
@@ -45,8 +45,9 @@ is public. It exists to exercise the API and is not evidence of an edge.
 ## Safety and research posture
 
 - **No live money path.** The included execution venues remain deterministic `SimVenue` /
-  `PaperVenue`. Kraken public Spot ticker access is read-only; the order gateway
-  deliberately raises `LiveTradingDisabled` for every order request.
+  `PaperVenue`. Kraken Spot private helpers allow reads and `AddOrder(validate=true)` only;
+  actual submit/cancel/amend methods are hard-disabled. Kraken Futures private reads are
+  restricted to the international demo host. Neither helper is an engine `Venue` adapter.
 - **No credentials required.** Installation, tests and offline research need
   no exchange, wallet or LLM keys.
 - **Fail closed.** Ambiguous order outcomes are modeled as `UNKNOWN` and block
@@ -82,8 +83,10 @@ python -m ta1 replay examples/offline-events.jsonl --output new-summary.json
 python -m ta1 verify-audit path/to/private-audit.jsonl
 ```
 
-`doctor` checks the bundled static-stage, spot-only, leverage-1.0 posture and
-refuses exchange-private modules or live-stage configs. `verify-audit` reads a
+`doctor` checks the bundled static-stage, leverage-1.0, derivatives-disabled posture and
+refuses live-stage configs and designated live-order modules. The package may contain
+isolated read-only exchange helpers that are not wired into the execution engine.
+`verify-audit` reads a
 hash-chained JSONL file without modifying it; optional `--anchor` accepts a
 trusted 64-hex previous chain head. Exit codes are `0` valid, `1` invalid, `2`
 usage/missing-file error. The CLI has no exchange credential or order-placement commands. The optional
@@ -144,6 +147,9 @@ wheel into a clean environment and runs `doctor` outside the source checkout.
 
 ## Public documentation
 
+- [Documentation index](docs/README.md) — current source of truth and document precedence
+- [Current readiness status](docs/LIVE-READINESS-STATUS.md) — implementation, tests and deployment checks
+- [Kraken Derivatives US API/UAT gate](docs/AEGIS-7-KRAKEN-US-FUTURES-READINESS-GATE-v1.0.md) — current product-specific blockers
 - [Architecture](docs/ARCHITECTURE.md) — components and evidence flow
 - [Research safety and audit limits](docs/RESEARCH-SAFETY.md)
 - [Removed and deferred capabilities](docs/REMOVED-AND-DEFERRED.md)
@@ -185,6 +191,13 @@ The existing execution engine remains configured for Coinbase Advanced only;
 the Kraken adapter is not wired into its `Venue` interface. Therefore this is
 not a live Kraken bot and must not be described as live-ready. See
 `docs/LIVE-READINESS-STATUS.md`.
+
+The current requested product target is Kraken Derivatives US Bitnomial-listed
+crypto perpetual futures. Product-specific US Perps API and UAT specifications are
+published, but selected-contract UAT availability, account entitlement, onboarding
+credentials/CompIDs, FCM arrangement, and production-engine cutover are not verified.
+The existing international Futures demo client is not a U.S. adapter.
+The public services are simulated/read-only and have no exchange credentials.
 
 ## Public Render paper-demo adapter
 

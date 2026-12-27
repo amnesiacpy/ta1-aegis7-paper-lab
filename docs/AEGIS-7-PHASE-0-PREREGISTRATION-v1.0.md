@@ -5,7 +5,7 @@
 | Document ID | AEGIS7-P0-PRE-001 |
 | Version | 1.0 (proposed, preregistered before execution) |
 | Date | 2026-12-27 |
-| Branch base | `readiness/phase0-sprint` from `main` `74a5a55` |
+| Branch base | `readiness/linear-production-path` from `render-v0.5.2` `8c3763a`, with evidence-gate hardening at `29bb3e1` |
 | Status | Draft for sign-off — **no Phase 0 results are claimed by this document** |
 | Scope | Environment reproduction and measurement-pipeline validity only |
 | Operational posture | Paper/research only; **live-money NO-GO** |
@@ -32,9 +32,9 @@ The following must be recorded as hashes/commit pointers in the run manifest unt
 
 | Input | Required identifier |
 | --- | --- |
-| Baseline source | Exact v0.5.2 source archive hash and commit (`render-v0.5.2` `8c3763a` referenced; archive hash must be recorded exactly) |
+| Baseline source | Exact v0.5.2 source archive/hash at `render-v0.5.2` `8c3763a`; separately record the readiness branch commit under test |
 | Dependency environment | Python version, `pytest` version, `websockets==17.4` pin, full lock/SBOM |
-| Code | Git commit of the Phase 0 harness and `main` base `74a5a55` (this branch), plus any harness scripts |
+| Code | Git commit of the Phase 0 harness on `readiness/linear-production-path`, plus any harness scripts |
 | Configuration | Risk config, strategy/config files, seeds, and all runtime settings used for any reproduction |
 | Documented behavior | Test reports, `doctor`, synthetic demo, standalone audit verification, and the historical shadow run report (177 decisions, 0 entries, 0 fills) |
 | Historical shadow run inputs | Original raw market-data inputs, decision/config parameters, and the code version that produced the reported 0-entry/0-fill run — **must be located and hashed, or Q1 replay is BLOCKED** |
@@ -45,11 +45,14 @@ substituted with synthetic data, a summary report, or a reconstructed approximat
 
 ### 1.1 Known verified facts carried in as context (not Phase 0 results)
 
-- v0.5.2 integrated bundle (96 files) reportedly passed 211 tests on Python 3.12 with
-  `pytest 9.2.0` and `websockets==17.4`; the test evidence must be attached to the Phase 0
-  run manifest rather than assumed.
-- Public Render services are read-only/simulated on the Free plan (no persistent disk);
-  the v0.5.2 `/api/cvar` response is explicitly unavailable without a bundled dataset.
+- The original v0.5.2 integrated bundle (96 files) passed 211 tests on Python 3.12 with
+  `pytest 9.2.0` and `websockets==17.4`. The hardened readiness branch passed 238 tests in
+  the exact-pin local environment. Attach the run output and commit to the Phase 0 manifest.
+- The v0.5.2 public viewer is read-only/simulated; a current check returned HTTP 200 for
+  `/health`, `/api/state`, `/api/cvar`, and `/api/audit/tail`. `/api/cvar` reports unavailable
+  without a configured dataset. The v0.7.0 URL returned HTTP 200 after one timeout; Render
+  reports both latest deploys live. Both services run Free with no persistent disk; see the
+  current status file for details.
 - Prior shadow outcome: 177 decisions, 0 entries, 0 fills. This is the baseline behaviour,
   not evidence of skill or of a profitable edge.
 

@@ -4,6 +4,11 @@
 
 > **Superseded:** v1.2 (`AEGIS-7-Elite-Intelligence-Research-Specification-v1.2.md`) supersedes this v1.1 deep technical annex and folds the accepted cross-review additions. Retained for history.
 
+> **Current-status pointer:** this is a historical proposal. Its Spot-only pilot and
+> deployment statements are not current operational facts. The current product/API gate
+> and checked service status are in `AEGIS-7-KRAKEN-US-FUTURES-READINESS-GATE-v1.0.md` and
+> `LIVE-READINESS-STATUS.md`.
+
 | Field | Value |
 | --- | --- |
 | Document ID | AEGIS7-EIRS-1.1-DTA |
@@ -971,8 +976,9 @@ Incident severity (proposed):
   periodic and logged.
 - **RG-053.** The Render public demo holds no exchange credentials; env vars contain only
   non-secret config. Public control routes remain blocked.
-- **RG-054.** The plaintext Render API key sitting on the user desktop is an open exposure;
-  it should be moved to the vault and removed after rotation. No agent should print secrets.
+- **RG-054.** Any credential found in plaintext storage must be treated as exposed, rotated
+  through the provider, and removed from the exposed location. Never include credentials in
+  public documentation, logs, or agent prompts.
 
 ### 9.6 Model risk management and change control
 

@@ -4,6 +4,10 @@ Version 0.1.0 is a deliberately reduced public research core. The following
 were removed before publication and are **coming in the future only if
 separately reviewed and announced**—not as a promise in this MIT release.
 
+> **Historical scope:** this table records the v0.1.0 release boundary. It is not a current
+> inventory of the v0.5.2 package. Current implementation and provider-specific blockers
+> are in `LIVE-READINESS-STATUS.md`.
+
 | Removed/deferred area | Public v0.1 treatment |
 |---|---|
 | Coinbase private client, order placement/cancel/history, JWT signing | Not shipped; excluded from release and tests |

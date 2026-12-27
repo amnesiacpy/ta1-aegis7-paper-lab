@@ -9,7 +9,7 @@
 | Date | 2026-12-27 |
 | Status | Proposed engineering and research specification — **not implemented** |
 | Relationship to prior versions | v1.2 supersedes v1.1 as the deep technical annex. It extends v1.0 (AEGIS7-EIRS-001) and folds the accepted cross-review additions from the Lumo review (see `AEGIS-7-Cross-Review-and-Novelty-Register-v1.0.md`). v1.1 is retained in history; where versions conflict, v1.2 controls technical detail. |
-| System baseline | TA-1 AEGIS-7 v0.5.2 (verified, 211 tests on exact pins); public Render demos live on Free plan |
+| System baseline | Original integrated v0.5.2 bundle: 211 tests; current readiness branch: 238 tests on exact pins. See `LIVE-READINESS-STATUS.md` for the current operational state. |
 | Operational posture | Paper/research only; **live-money status remains NO-GO** |
 | Licence baseline | MIT |
 
@@ -19,6 +19,17 @@
 > been implemented or validated. No profitability, safety or return is promised or implied.
 > Live trading is a conditional future phase that requires all evidence gates **and** a separate
 > human authorization record. No metric, credential, or model output can flip that flag.
+
+> **Current product-scope update (2026-12-27):** the earlier Spot-only pilot language in
+> this specification is historical. The current requested target is Kraken Derivatives
+> US Bitnomial-listed crypto perpetual futures. Public US Perps FIX/SBE API and UAT specs
+> exist. The migration guide says equity perps move first and crypto perps follow about a
+> month later, without an exact cutover date. Selected-contract UAT availability, account
+> entitlement, onboarding credentials/CompIDs, FCM/clearing, and production cutover are
+> unverified; no derivatives order integration or live authority exists. The
+> product-specific gate in `AEGIS-7-KRAKEN-US-FUTURES-READINESS-GATE-v1.0.md` controls.
+> The local readiness branch also adds finite/malformed evidence-input rejection; that
+> change does not implement a trading signal, a Kraken venue, or any order capability.
 
 ### Normative language
 
@@ -52,11 +63,11 @@ Status tags used in summaries: **[V]** verified present in v0.5.2 or directly ob
 
 | Statement | Status |
 | --- | --- |
-| v0.5.2 is the research baseline; integrated Render bundle passed **211 tests** on Python 3.12, `pytest 9.2.0`, `websockets 17.4`; audit chain and tamper rejection verified | VERIFIED |
-| Public Kraken Spot OHLC was collected with the v0.5.1 collector (720 daily + 720 hourly bars per asset; BTC/ETH/SOL correlations ≈ 0.81–0.85) | VERIFIED |
+| Original v0.5.2 integrated bundle passed **211 tests** on Python 3.12, `pytest 9.2.0`, `websockets 17.4`; the readiness branch passed **238 tests** with those pins; audit chain/tamper checks passed | VERIFIED; scope recorded in `LIVE-READINESS-STATUS.md` |
+| A later local Kraken Spot OHLC run was reported as successful, but its data and manifest are not in this repository; do not treat its summary statistics as reproducible evidence yet | REPORTED_NOT_REPRODUCED |
 | Walk-forward out-of-sample hit rates ≤ ~50% with negative mean test returns; earlier 60-second shadow run: 177 decisions, 0 entries, 0 fills | VERIFIED |
-| Kraken Spot `Venue` adapter and UAT/authenticated order lifecycle are **not implemented**; all submit/cancel/amend paths disabled | VERIFIED |
-| Public Render demos live: v0.5.2 read-only viewer and v0.7.0 embedded simulated-paper strategy; control POSTs 403; Free plan, ephemeral, no persistent disk | VERIFIED |
+| No Kraken Spot or KDUS `Venue` adapter exists; submit/cancel/amend remain disabled. US Perps API/UAT specs are public, but selected-contract UAT availability, this account's entitlement, credentials/CompIDs, FCM route, and production cutover are unverified | VERIFIED |
+| Both latest Render deploys were marked live; v0.5.2 read-only routes and v0.7.0 health returned HTTP 200. Both actual services report Free plan and no persistent disk; `render.yaml` Starter + disk is unapplied. | VERIFIED for the named check only |
 | Live-money trading | **NO-GO** |
 
 Everything that follows is proposed work that must earn promotion through the gates in v1.0
@@ -981,12 +992,14 @@ above risk authority.
 and evidence refresh. **Soft limits** may tighten automatically (never loosen) and generate
 alerts. **Structural caps** bound model output regardless of forecast confidence.
 
-Draft ceilings for an initial live pilot — to be reviewed by an independent reviewer, **not**
-a claim of safety (all figures for review only):
+The following ceilings were a Spot-only draft. They are **withdrawn for the current KDUS
+futures target** and must not be applied to futures, leverage, or margin. A new
+product-specific risk policy and independent review are required before UAT promotion.
+These figures are not a claim of safety:
 
 | Limit | Draft ceiling |
 | --- | --- |
-| Product | Spot only; no derivatives/leverage/margin/shorting |
+| Product | Historical Spot-only draft; not applicable to current KDUS target |
 | Leverage | 1.0 |
 | Positions | at most one open position (initial design review only) |
 | Per-trade planned loss | ≤ 0.10% of pilot equity |
@@ -1058,8 +1071,9 @@ Incident severity (proposed):
   periodic and logged.
 - **RG-053.** The Render public demo holds no exchange credentials; env vars contain only
   non-secret config. Public control routes remain blocked.
-- **RG-054.** The plaintext Render API key sitting on the user desktop is an open exposure;
-  it should be moved to the vault and removed after rotation. No agent should print secrets.
+- **RG-054.** Any credential found in plaintext storage must be treated as exposed, rotated
+  through the provider, and removed from the exposed location. Never include credentials in
+  public documentation, logs, or agent prompts.
 
 ### 9.6 Model risk management and change control
 
@@ -1152,8 +1166,8 @@ Incident severity (proposed):
 | E1 CI | full suite on exact pins; reproducibility | none | sealed fixtures/datasets | Gate 0 |
 | E2 Research/paper host | offline/live market research, paper execution | paper only | public market data + own memory | no venue creds |
 | E3 Public read-only demo (Render) | status/health/audit viewer | read-only public | public Kraken ticker | no credentials, 403 controls; ephemeral on Free |
-| E4 Venue UAT/demo | authenticated order lifecycle | trade-only UAT keys | venue demo account | withdrawals disabled |
-| E5 Isolated live pilot | conditional real-money spot | separate live authority | production account | private service, Gate F required |
+| E4 Venue UAT/demo | authenticated US Perps FIX order lifecycle, SBE market data, and FIX drop-copy reconciliation | account-provisioned UAT credentials/CompIDs | KDUS UAT endpoints after entitlement and onboarding | withdrawals disabled; no production endpoint |
+| E5 Isolated live pilot | conditional product-specific real-money pilot after account-specific production cutover and all evidence gates | separate live authority | provider-confirmed production account and route | private service, product-specific risk review, Gate F required |
 
 - **DP-001.** Environments are separated by credentials, deployment, network and data.
   Models/experiments never run inside the live execution process.
@@ -1246,8 +1260,8 @@ model/calibration drift; incident; operator/kill-switch activation; approval exp
 
 - **DP-050.** Rungs: 0 = $0 baseline; 1 = pilot cap; higher rungs = capped multiples of
   the pilot cap only after fresh evidence and authorization. All absolute amounts come
-  from the Gate F record and actual capital (the account currently holds roughly $19; a
-  $50k example is not a mandate).
+  from the privately held Gate F record and actual capital. Public research documentation
+  must not include private account balances; example amounts are not mandates.
 - **DP-051.** Automatic action on drawdown, loss limit, calibration failure, drift breach,
   execution deviation, or venue anomaly: reduce to zero, pause the strategy, or disable
   the symbol. Provisional research-scale triggers: 10% pause, 15% full stop; these must
@@ -1273,13 +1287,21 @@ model/calibration drift; incident; operator/kill-switch activation; approval exp
 - **DP-063.** The preference creates no entitlement, no profit target, and no expectation;
   it may be amended or withdrawn. Until activated it is 100% paper and no money moves.
 
-### 11.5 Current deployment status (verified, 2026-12-27)
+### 11.5 Deployment status update (checked 2026-12-27)
 
-- E3 live: `ta1-aegis7-paper-v052.onrender.com` (read-only viewer) and
-  `ta1-aegis7-paper-v070.onrender.com` (v0.7.0 embedded **simulated** paper strategy).
-- `render-v0.5.2` = `8c3763a` (parent `4f9cc66`), `render-public` = `65e304b`, `main` now
-  includes this documentation annex.
-- E4/E5 do not exist; no UAT credentials; no live authority; live-money **NO-GO**.
+- Both latest Render deploys were marked `live` in Render's read-only service data. The
+  v0.5.2 viewer returned HTTP 200 on `/health`, `/api/state`, `/api/cvar`, and
+  `/api/audit/tail`; credentials are false, orders are disabled, and `/api/cvar` reports
+  unavailable without a configured dataset. The v0.7.0 URL timed out once, then returned
+  HTTP 200 with `PAPER_SIMULATED`, `last_poll_error=null`, and a fresh tick at check time.
+- Both actual services report Free plan with no persistent disk. The Starter + 1 GB disk in
+  `render.yaml` is a desired Blueprint configuration, not the deployed configuration.
+- The public v0.5.2 branch is `render-v0.5.2` at `8c3763a`. The local readiness branch
+  adds fail-closed evidence validation at `29bb3e1`.
+- E4/E5 do not exist. US Perps UAT is documented but selected-contract availability,
+  account onboarding and credentials remain unverified; production API use depends on
+  entitlement and engine cutover. No live
+  authority; live-money **NO-GO**.
 
 ---
 
@@ -1312,7 +1334,7 @@ model/calibration drift; incident; operator/kill-switch activation; approval exp
 | 5 Feature/model modules | microstructure, regime, cross-market, forecast, calibration, abstention | modular implementations + model cards | incremental OOS net value or documented rejection | B/C |
 | 6 Adversarial validation | freeze hypotheses; untouched holdout; stress; independent reproduction | full evidence bundle for each candidate | Gates B & C pass; otherwise archived as failed/insufficient | B/C |
 | 7 Paper/shadow evidence | PaperVenue/replay with validated fill assumptions; natural observation | ≥90-day shadow records, lifecycle stats, markout/TCA | Gate D thresholds; zero-entry periods visible | D |
-| 8 Spot UAT adapter & ops | `KrakenSpotVenue` separately; lifecycle/reconciliation/kill/alert drills; security/legal review | UAT contract tests, runbooks, drill reports, reviews | Gate E; production order code still disabled | E |
+| 8 KDUS UAT adapter & ops | implement against public FIX/SBE specs after selected-contract UAT availability, account entitlement, FCM/clearing, UAT credentials/CompIDs and schema delivery are confirmed; lifecycle, reconciliation, kill/alert drills, security/legal review | Product-specific UAT contract tests, runbooks, drill reports, reviews | Gate E; production order code still disabled until Gate F and confirmed cutover | E |
 | 9 Conditional live pilot | private service; explicit human authorization; fixed small caps | Gate F record; canary; TCA/live monitoring | Gate F approved; staged caps verified; rollback tested | F |
 | 10 Expansion or withdrawal | evidence review for instrument/notional/order-type expansion | new evidence + approval | new written approval; no auto-expansion | F/new |
 
@@ -1325,9 +1347,10 @@ model/calibration drift; incident; operator/kill-switch activation; approval exp
 - **Not implemented.** Every new module, interface, schema, formula, threshold and gate is
   proposed. None may be cited as existing capability until implemented and evidenced.
 - **No guarantee.** No method guarantees gains; draft ceilings are not claims of safety.
-- **Data.** L2/L3 microstructure history for BTC/ETH/SOL does not yet exist; must be
-  collected, validated and stored with lineage. On-chain/macro derivatives data require
-  separate provenance/licence and are not prerequisites for the first Spot microstructure work.
+- **Data.** L2/L3 microstructure history for BTC/ETH/SOL does not yet exist in this repo;
+  data must be collected, validated, and stored with lineage. US Perps SBE and instrument
+  metadata specs are public, but no KDUS data has been collected and account-specific feed
+  entitlement and schema delivery still require confirmation.
 - **Infrastructure.** Free Render is ephemeral; persistent audit needs paid disk; public
   host is read-only and not a live host.
 - **Human gates.** Gate F approval, legal/eligibility review, and emergency stop authority

@@ -5,7 +5,7 @@
 | Document ID | AEGIS7-RSP-001 |
 | Version | 1.0 (proposed) |
 | Date | 2026-12-27 |
-| Branch base | `readiness/phase0-sprint` from `main` `74a5a55` |
+| Branch base | `readiness/linear-production-path` from `render-v0.5.2` `8c3763a` |
 | Objective | Move the project as close to live-ready as responsibly possible, as quickly as possible |
 | Operational posture | **Research/paper only; live-money NO-GO**; this plan gives no authority to trade |
 
@@ -33,13 +33,15 @@ schedules work; it does not waive gates or authorize deployment, credentials, or
 
 | Item | Status |
 | --- | --- |
-| Remote `main` | `74a5a55faa56b4b49eb33e1d436923ffd8ff639d` (v1.2 spec, register, v1.0/v1.1 history) |
-| `render-v0.5.2` branch | `8c3763a9368787e860bc445ec05847b587099127` (parent `4f9cc66`) |
-| v0.5.2 suite | **211 passed** in a clean environment with `websockets==17.4`, Python 3.12, `pytest 9.2.0` |
+| Source baseline | `render-v0.5.2` at `8c3763a9368787e860bc445ec05847b587099127`; this branch carries that source plus readiness changes |
+| Original integrated v0.5.2 suite | **211 passed** with `websockets==17.4`, Python 3.12, `pytest 9.2.0` |
+| Current readiness branch | Evidence-gate hardening at `29bb3e1`; complete exact-pin suite **238 passed** on CPython 3.12.10, pytest 9.2.0, websockets 17.4 |
 | Audit | `ta1.audit` hash-chain verifier and tamper rejection verified; **no claim of tail-truncation resistance** without external anchor |
-| Public Render demos | Live on Free plan, no persistent disk: v0.5.2 read-only viewer; v0.7.0 embedded **simulated** paper strategy; `/health` ok; control POSTs 403; `/api/cvar` unavailable (no bundled dataset) |
+| Public Render v0.5.2 viewer | Latest read-only check: `/health`, `/api/state`, `/api/cvar`, and `/api/audit/tail` HTTP 200; simulated mode, credentials false, orders disabled; CVaR unavailable without a configured dataset |
+| Public Render v0.7.0 service | Latest deploy marked `live`; `/health` returned HTTP 200 with simulated mode and a fresh tick at check time |
+| Deployed Render plan/storage | Both actual services report Free plan with no persistent disk. `render.yaml` describes a proposed Starter + 1 GB disk configuration that is not applied to the live services |
 | Edge evidence | **None established.** Prior walk-forward hit rate ≤ ~50% with negative mean returns; historical shadow = 177 decisions, **0 entries, 0 fills** |
-| Kraken Spot adapter / UAT | **Not implemented / not provisioned**; submit/cancel/amend disabled |
+| KDUS Bitnomial crypto-perpetual API/UAT | Public US Perps FIX/SBE and UAT specifications exist. Selected-contract UAT availability, account entitlement, UAT credentials/CompIDs, FCM arrangement, and current production-engine route are unverified; no adapter exists |
 | Live money | **NO-GO**; no Gate F authorization exists |
 
 ## 3. What "live-ready" means (and does not mean)
@@ -53,7 +55,7 @@ Exit prerequisites for an eventual Gate F package:
 - Gate B: calibrated, leakage-controlled model evaluation;
 - Gate C: positive, robust, cost-inclusive out-of-sample evidence (currently absent);
 - Gate D: natural paper/shadow evidence (currently absent: 0 entries/fills);
-- Gate E: UAT/authenticated Spot order lifecycle, reconciliation, kill switch, security,
+- Gate E: account-provisioned KDUS UAT order lifecycle, reconciliation, kill switch, security,
   observability, and independent reviews;
 - Gate F: explicit written human authorization with absolute capital cap, expiry, and
   revocation conditions.
@@ -63,7 +65,9 @@ No sprint step below may claim completion of a gate without the named evidence a
 ## 4. Shortest responsible path — prioritized workstreams
 
 Priority order is by critical-path dependency and by evidence risk (retire the biggest
-unknowns first). Workstreams marked parallel can run while Kraken UAT onboarding proceeds.
+unknowns first). Workstreams marked parallel can run while the account owner seeks written
+confirmation of KDUS entitlement, FCM requirements, UAT provisioning, and production-engine
+cutover status.
 
 | Priority | Workstream | Owner (role) | Key artifacts | Blockers / risks | Acceptance gate |
 | --- | --- | --- | --- | --- | --- |
@@ -74,10 +78,10 @@ unknowns first). Workstreams marked parallel can run while Kraken UAT onboarding
 | P4 | **Validation harness completion** — purged walk-forward/CPCV, three baselines, leakage sentinels in CI, holdout unlock ledger, DSR/PBO/SPA reports | Validation Lead + Research Lead | Validation library; CI sentinel jobs; experiment registry; negative-control reports | Overfitting/multiplicity; sample sufficiency; leakage near label boundaries | Gate B measurement tools executable and auditable; reports reproducible |
 | P5 | **Intelligence research modules (Gates B/C)** — microstructure (OFI/liquidity survival), regime (HMM/BOCPD/CUSUM), cross-market conditional lead-lag, calibration/conformal/abstention, meta-labelling | Research Lead | Modular features/models with model cards; preregistered experiments; ablations; OOS net-cost reports; failure records | **No edge may exist**; feature leakage; regime instability; cost impact; capacity | Gate B and Gate C pass, or candidate recorded FAIL/INSUFFICIENT_EVIDENCE (no promotion) |
 | P6 | **Paper/shadow evidence (Gate D)** — E3 simulator validation vs E4 shadow touch; natural entries; markouts/TCA; ≥90-day observation and sample thresholds | Research Lead + Operations Lead | E0–E4 validation report; shadow fill-model residuals; natural paper lifecycle report; incident log; kill-switch drill records | Prior shadow had 0 entries/fills; generating trades by loosening filters is forbidden; time required | Gate D thresholds met, or documented untestable/insufficient status |
-| P7 | **Kraken Spot UAT adapter & lifecycle (Gate E)** — `KrakenSpotVenue`; balances, preview, submit, cancel, amend, fills, history; idempotency, rate limits, reconciliation, recovery | Execution/Ops Lead + Security Lead | Venue adapter; UAT contract-test suite; reconciliation/recovery reports; kill-switch/alert drills; key-permission attestation | **External:** Kraken UAT/demo provisioning and eligibility; no trade-only UAT credentials yet; no adapter exists | Gate E UAT contract tests pass; production order code still disabled |
+| P7 | **KDUS Bitnomial crypto-perpetual UAT adapter & lifecycle (Gate E)** — implement against the published FIX/SBE contract after selected-contract UAT availability, account entitlement, and onboarding are confirmed; balances, preview, submit, cancel/replace, fills, history, idempotency, rate limits, reconciliation and recovery | Execution/Ops Lead + Security Lead | Product-specific adapter; fake-transport contract tests; provider UAT lifecycle report; reconciliation/recovery reports; kill-switch/alert drills; key-permission attestation | **External:** target crypto-contract UAT availability, account entitlement, FCM/clearing, UAT credentials/CompIDs, network route, and current production-engine route are unverified; no adapter exists | Provider UAT lifecycle tests pass; production order code remains disabled |
 | P8 | **Operational/security/compliance reviews (Gate E/F inputs)** — SBOM, penetration test of public/private boundary, runbooks, anchor strategy, legal/jurisdiction/tax review | Security Lead, Operations Lead, Risk/Compliance Lead | Security review; SBOM/vuln report; redaction tests; runbooks; incident drill reports; legal review; external anchor where used | Review availability; legal eligibility unknown; hosting is public Free (ephemeral) and must remain read-only | Reviews signed; gate evidence complete; no live authority granted |
-| P9 | **Gate F human read-off package (not activation)** — evidence bundle hash, exact commit/config/limits, capital cap, expiry, revocation | Account Owner + Risk/Compliance | Signed Gate F candidate package; explicit absolute caps; pilot plan; rollback conditions | Human authorization required; can be denied; current capital ~$19 makes live pilot economics questionable | Human decision only — no automated advance |
-| P10 | **Conditional live pilot (only after Gate F)** — tiny fixed cap, Spot-only, leverage 1.0, one session at a time | Account Owner, Risk, Operations | Signed approval; canary order; TCA/reconciliation; monitoring | Not authorized now; execution risk; unknown venue behavior | Only after all gates + written authorization; still may be denied |
+| P9 | **Gate F human read-off package (not activation)** — evidence bundle hash, exact commit/config/limits, private absolute capital cap, expiry, revocation | Account Owner + Risk/Compliance | Signed Gate F candidate package; privately held absolute caps; pilot plan; rollback conditions | Human authorization required; can be denied; account balances do not belong in public docs | Human decision only — no automated advance |
+| P10 | **Conditional KDUS pilot (only after Gate F and confirmed production cutover)** — exact provider-approved contract, product-specific margin/funding/liquidation controls, private cap, one session at a time | Account Owner, Risk, Operations | Signed approval; UAT-certified canary path; TCA/reconciliation; monitoring | Not authorized now; account access, production cutover, and edge remain unverified | Only after all gates + written authorization; still may be denied |
 
 ### 4.1 Parallel lanes (do not block on Kraken)
 
@@ -97,10 +101,10 @@ unknowns first). Workstreams marked parallel can run while Kraken UAT onboarding
 | Blocker | Severity | Owner | Unblocks | Mitigation |
 | --- | --- | --- | --- | --- |
 | Original shadow raw inputs/config/code not yet located | High for Q1 replay | Validation Lead / Account Owner | Q1 historical replay | Search archives; if absent, record BLOCKED_MISSING_ARTIFACTS; never reconstruct |
-| Exact baseline archive hash/CI report not yet attached to a run manifest | Medium | Operations Lead | Q1 evidence | Re-run 211 tests on exact pins and archive hash; attach logs |
+| Exact baseline archive hash and CI report are not attached to a run manifest | Medium | Operations Lead | Q1 evidence | Attach the original archive hash and its 211-test report; separately archive the current 238-test local run with commit, environment, command, and logs |
 | No historical L2/trade dataset with sequence/lineage | High | Data Platform Lead | Gates A/B/C | Start public collection with manifests; use free/approved sources per terms |
 | No demonstrated out-of-sample edge (0 entries/0 fills) | Critical | Research Lead | Gate C/D | Pre-register honest experiments; accept failure/INSUFFICIENT_EVIDENCE; do not loosen filters to trade |
-| No Kraken Spot `Venue` adapter / UAT credentials | Critical for live | Execution Lead + Account Owner | Gate E | Start onboarding now; build against a venue simulator only; no credentials in repo |
+| No account-provisioned KDUS UAT or `Venue` adapter; target crypto-contract rollout and production cutover status are unverified | Critical for live | Execution Lead + Account Owner | Gate E | Confirm selected-contract UAT availability, entitlement, FCM/clearing, endpoint access, credentials and cutover with the account manager; build offline against the public spec; no credentials in repo |
 | Public Render is Free/ephemeral; no persistent audit disk | Medium (production posture) | Operations Lead | Reliable audit retention | Keep read-only; do not claim persistence; paid Starter+disk needs user billing action, not in this sprint |
 | Audit external tail anchor absent | Medium | Operations Lead | Truncation-resistance claims | Add external checkpoint/anchor before claiming it; otherwise state local-only |
 | Legal/jurisdiction/UAT eligibility unconfirmed | High for live | Compliance Lead | Gate F | Written review before any live stage; no assumptions |
@@ -164,8 +168,9 @@ Proposed policy text for later review (not active):
    bundle; record **no external tail anchor** status unless verified.
 4. Freeze the development/calibration window and the three baselines; ensure holdout seal
    hash is recorded and unopened.
-5. Start P3 data collection for L2/trade data with manifests; request Kraken UAT onboarding
-   via the account owner; keep all order paths disabled.
+5. Start P3 data collection for L2/trade data with manifests; have the account owner obtain
+   KDUS entitlement/UAT provisioning and production-cutover confirmation; keep all order
+   paths disabled.
 6. Produce the first Gate A/B evidence gap report; **do not** evaluate a performance claim.
 
 ## 10. Reporting and status vocabulary

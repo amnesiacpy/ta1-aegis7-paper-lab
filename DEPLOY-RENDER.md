@@ -6,6 +6,12 @@ The hosted service is a public read-only viewer. It reads unauthenticated Kraken
 
 ## Render configuration
 
+The settings below describe the desired `render.yaml` Blueprint. They do not describe the
+currently deployed services: Render currently reports both public services on Free with no
+persistent disk. See `RENDER-DEPLOYMENT-REPORT.md` and `docs/LIVE-READINESS-STATUS.md` for
+the latest checked deployment state. Applying the paid plan and disk is a separate
+infrastructure change and has not been done.
+
 - Python web service on the paid Starter plan.
 - One service instance and one Gunicorn worker.
 - A 1 GB persistent disk mounted at `/data`.

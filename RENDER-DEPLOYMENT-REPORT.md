@@ -46,6 +46,10 @@ The Render CLI was not installed, so the Blueprint was schema-validated but not 
 
 ## Deployment state and limits
 
-The v0.5.2 integration is published on the public branch `render-v0.5.2`; the repository's `main` remains v0.4.3. No Render service has been created or deployed. No Blueprint sync or plan has been created, and no public URL exists. This branch provides the read-only paper viewer only; the hosted strategy is not running and the release is not approved for live orders.
+The v0.5.2 source is public on branch `render-v0.5.2`. The earlier statement that no Render service or public URL existed is historical and is superseded by this check.
 
-The external Kraken feed was not verified from this environment. After deployment, verify `/health` reports `status: ok` and `/api/state` has a fresh `market.observedAt` timestamp before calling the service online.
+On 2026-12-27, Render's read-only resource data reported both `ta1-aegis7-paper-v052` and `ta1-aegis7-paper-v070` with latest deploy status `live`. The actual services are on the Free plan and have no persistent disk. The v0.5.2 service returned HTTP 200 for `/health`, `/api/state`, `/api/cvar`, and `/api/audit/tail`; the state response showed simulated mode, credentials false, and orders disabled. `/api/cvar` was unavailable because no measurement dataset is configured. The v0.7.0 `/health` endpoint returned HTTP 200 on a second request with `PAPER_SIMULATED` and a fresh tick at that check.
+
+`render.yaml` still specifies a paid Starter service and a 1 GB disk. That Blueprint configuration is a target configuration, not the configuration of the currently deployed services. The current public deployments are ephemeral, and the v0.5.2 viewer does not run a strategy or submit orders. The v0.7.0 strategy is simulated paper only. Neither service is a live trading system or an approved live-order host.
+
+The original external-feed check was not completed in the environment used for this report. The later HTTP checks verified the current public feed response only; they do not establish long-term freshness, persistent storage, U.S. futures data access, or trading readiness.

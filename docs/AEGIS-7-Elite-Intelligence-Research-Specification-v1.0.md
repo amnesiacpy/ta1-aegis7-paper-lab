@@ -10,7 +10,16 @@
 
 > **Version note (2026-12-27):** The deep technical annex **v1.2** (superseding v1.1; `AEGIS-7-Elite-Intelligence-Research-Specification-v1.2.md`) extends this document with a deepened data ontology, event-time pipeline, model stack, normative interfaces, leakage controls, statistical testing protocols, execution realism, risk governance, observability, and conditional deployment pathway. Read it alongside this v1.0 baseline summary; all new work remains proposed and live-money status remains NO-GO.
 
-> **Purpose:** define a measurable path from the current AEGIS-7 research lab to a robust market-intelligence platform, with a conditional, separately authorized live Spot pilot only after all research, execution, security, operational, and human-approval gates pass. No return or profit is guaranteed or implied.
+> **Current-status correction (2026-12-27):** this v1.0 document contains an earlier
+> Spot-only pilot proposal. The current requested product is KDUS Bitnomial-listed crypto
+> perpetual futures. US Perps FIX/SBE API and UAT specifications are published, but the
+> selected-contract UAT rollout, account entitlement, onboarding credentials/CompIDs, FCM
+> arrangement, and production cutover status are unverified. This
+> document's Spot-only proposal is historical and is superseded by
+> `AEGIS-7-KRAKEN-US-FUTURES-READINESS-GATE-v1.0.md`. See `LIVE-READINESS-STATUS.md` for
+> current test and deployment facts.
+
+> **Purpose:** define a measurable path from the current AEGIS-7 research lab to a robust market-intelligence platform, with a conditional, separately authorized live pilot only after all research, execution, security, operational, provider, and human-approval gates pass. No return or profit is guaranteed or implied.
 
 ---
 
@@ -54,9 +63,9 @@ The v0.5.2 archive was extracted and the following checks were run locally:
 | `python -m ta1 doctor` | **PASS** | Static/offline stage; `live_trading_allowed=false`, derivatives disabled, no live-order modules present. |
 | Offline synthetic `demo` | **PASS** | Six audit rows, one synthetic trade, one closed simulated position; not natural fills or profitability evidence. |
 | Standalone `verify-audit` | **PASS** | Fresh synthetic ledger verified, six rows, no errors. |
-| Live Kraken network collection | **VERIFIED — local, 2026-12-27** | v0.5.1 public Kraken Spot OHLC collector ran in this environment against live public endpoints: 720 daily + 720 hourly bars each for BTC, ETH, SOL. No L2/L3 history and no strategy edge inferred. See §2.2.1. |
+| Live Kraken network collection | **REPORTED_NOT_REPRODUCED** | A later local run was reported with 720 daily and 720 hourly bars per asset, but its CSVs/manifest are absent from this repository. Do not use its summary figures as reproducible evidence until the manifest and outputs are restored and checked. |
 | Kraken Spot live order lifecycle | **NOT IMPLEMENTED** | No Kraken Spot `Venue` adapter; submit/cancel/amend remain disabled. |
-| Render deployment | **VERIFIED — live, 2026-12-27** | Two public Render Free services deployed and checked (v0.5.2 read-only viewer; v0.7.0 embedded simulated paper strategy). `/health` ok, fresh ticker, control POSTs 403, audit verified. Starter + 1 GB disk blocked by HTTP 402 (no payment method on file); audit is ephemeral on Free. See §2.2.1. |
+| Render deployment | **VERIFIED READ-ONLY — 2026-12-27** | Both latest Render deploys were marked `live`. v0.5.2 health/state/CVaR/audit GETs and v0.7.0 health returned HTTP 200; both report simulated posture. Actual services are Free with no persistent disk, while `render.yaml` Starter + disk remains unapplied. See `LIVE-READINESS-STATUS.md`. |
 
 The v0.5.2 readiness report also records 202 passing tests, but explicitly retains NO-GO. The v0.5.1 measurement report describes public `Ticker` and `OHLC` collection for XBTUSD, ETHUSD, and SOLUSD, plus descriptive volatility, return, tail-loss, drawdown, volume, and correlation analytics. It does not establish a high-frequency, persistent Level-2/Level-3 order-book dataset or any profitable strategy.
 
@@ -65,13 +74,10 @@ The v0.5.2 readiness report also records 202 passing tests, but explicitly retai
 The following was verified after the table above was drafted and supersedes its live-collection and Render rows:
 
 - **Exact pinned-environment run:** the integrated v0.5.2 Render bundle (96 files) passed **211 tests** on Python 3.12 with `pytest 9.2.0` and `websockets 17.4` (the exact pins), plus independent audit-chain verification and tamper rejection. This supplements the 202-test engine-only run recorded above; it is not a substitute for CI on the exact baseline archive hash in §2.1.
-- **Live Kraken collection:** the v0.5.1 collector ran successfully against Kraken public Spot endpoints (measurement output generated 2026-12-27T03:30Z; 720 daily and 720 hourly bars per asset; BTC/ETH/SOL daily return correlations 0.81–0.85). The earlier DNS-blocked attempt is historical. This is descriptive OHLC data only — no L2/L3 microstructure history and no out-of-sample edge.
-- **Render:** public read-only demos were deployed and verified live on Render Free (no persistent disk):
-  - v0.5.2 viewer — https://ta1-aegis7-paper-v052.onrender.com — `/health` `status: ok`, `PAPER_SIMULATED`, `strategy_running:false`, `orders_enabled:false`, `audit.ok:true`; control POSTs 403.
-  - v0.7.0 wrapper — https://ta1-aegis7-paper-v070.onrender.com — `/health` `status: ok`, fresh `last_tick_age_s`, `last_poll_error:null`; its embedded strategy is **simulated paper only**; control POSTs 403.
-  - Branches: `render-v0.5.2` at `8c3763a` (parent `4f9cc66`); `render-public` at `65e304b` (Dockerfile fixed to copy `static/` and honor `$PORT`).
-  - Free plan is ephemeral: audit history and paper state reset on restart/redeploy/spin-down. Persistent audit requires Starter + 1 GB disk, which Render refused with HTTP 402 until a payment method is added.
-- **Live-money status is unchanged: NO-GO.** No live orders were placed; order submission remains disabled.
+- **Live Kraken collection:** an earlier run is recorded as DNS-blocked in `MEASUREMENT-RUN-REPORT.md`. A later note claimed a successful collection and reported 720 daily and hourly bars per asset, but the generated CSVs and manifest are not in this repo. That later collection remains `REPORTED_NOT_REPRODUCED`; it is descriptive OHLC only and provides no L2/L3 history or out-of-sample edge.
+- **Render:** both latest deploys were marked `live` in Render's read-only resource data. The v0.5.2 viewer returned HTTP 200 on health, state, CVaR, and audit-tail GET routes; credentials were not configured, orders were disabled, and CVaR was unavailable without a dataset. The v0.7.0 URL timed out once and then returned HTTP 200 with simulated mode and a fresh tick. Both actual services report Free plan and no persistent disk; the Starter + 1 GB disk in `render.yaml` is not applied.
+  - Branches: `render-v0.5.2` at `8c3763a` (parent `4f9cc66`); `render-public` at `65e304b`.
+- **Live-money status is unchanged: NO-GO.** No live orders were placed; order submission remains disabled. Current target is KDUS U.S. crypto perpetuals; see the product-specific gate for account entitlement, UAT provisioning, and production cutover status.
 
 ### 2.3 Existing modules to preserve and reuse
 
@@ -108,7 +114,7 @@ Passing unit tests, synthetic demos, paper fills, or UAT tests cannot by themsel
 - Preserve every forecast, action, non-action, model version, and eventual outcome.
 - Evaluate research using leakage-resistant, preregistered, adversarial protocols.
 - Keep risk decisions deterministic, independent, and capable of vetoing every model.
-- Define a strictly gated path to a limited live Spot pilot without enabling it automatically.
+- Define a strictly gated path to a limited live pilot without enabling it automatically; the current product target is controlled by the KDUS U.S. futures gate.
 
 ### 3.2 Non-objectives
 
@@ -116,7 +122,7 @@ Passing unit tests, synthetic demos, paper fills, or UAT tests cannot by themsel
 - No strategy tuned to hit a desired dollar-per-day number.
 - No LLM-generated order instructions or natural-language override of risk controls.
 - No automatic strategy self-modification in production.
-- No derivatives, leverage, margin, shorting, or Futures execution in the initial live candidate.
+- No live trading until selected-contract availability, account entitlement, FCM/clearing, UAT provisioning, provider certification, product-specific risk review, and production cutover are confirmed. Public US Perps API docs do not establish access for this account. The earlier Spot-only pilot assumption is historical and does not authorize KDUS futures.
 - No claim that a high backtest Sharpe, hit rate, or synthetic fill rate proves future performance.
 - No use of unlicensed, non-point-in-time, or unverifiable datasets.
 
@@ -395,7 +401,7 @@ Research allocation may reuse `ta1.portfolio`, `ta1.portfolio_risk`, `ta1.sizing
 
 `RiskAuthority.evaluate(proposal, portfolio_state, risk_config, data_quality) -> RiskDecision` must be deterministic, finite-safe, auditable, and default to reject. It must enforce maximum position, gross/net exposure, concentration, drawdown, tail-risk, liquidity, stale-data, and regime constraints. Risk authority must remain effective if every forecasting model is compromised.
 
-The current `ta1.venue.Venue` abstraction and `ExecutionEngine` are paper/simulated in the public release. A future `KrakenSpotVenue` is a separate project stage and must pass venue contract tests before any live authority is created. The v0.5.2 private helper is not that adapter.
+The current `ta1.venue.Venue` abstraction and `ExecutionEngine` are paper/simulated in the public release. Kraken publishes a US Perps FIX/SBE API contract, but the account's entitlement, enabled endpoints, FIX dictionary/SBE schema delivery, and UAT session credentials are not verified. A future KDUS adapter must implement that product-specific contract and pass venue tests before any live authority is considered. The v0.5.2 Spot/Futures helpers are not that adapter.
 
 ### 6.11 Forecast memory and audit (`memory.py`)
 
@@ -592,8 +598,8 @@ If the strategy naturally produces too few opportunities to meet the sample thre
 
 ### 10.5 Gate E - Venue, security and operations
 
-- Kraken Spot adapter implements the current `Venue` contract without changing existing engine semantics; contract tests cover all allowed order types, precision, minimum size, fees, timeouts and rejection behavior.
-- Approved Kraken Spot UAT/demo contract tests cover submit, validate, amend, cancel, cancel-all, partial fill, duplicate client ID, unknown submission, reconnect, execution stream, and balance/order reconciliation. Every scenario passes; ambiguous outcomes enter `UNKNOWN` and block blind resubmission.
+- An account-provisioned KDUS adapter implements the published FIX/SBE contract and current `Venue` contract without changing existing engine semantics; contract tests cover contract metadata, order types, precision, minimum size, fees/funding, timeouts and rejection behavior.
+- Approved KDUS UAT contract tests cover submit, validate, amend/cancel-replace where supported, partial fill, duplicate client ID, unknown submission, reconnect, execution stream, and balance/order/position reconciliation. Every scenario must pass before promotion; ambiguous outcomes enter `UNKNOWN` and block blind resubmission.
 - At least 50 repeated tests for each critical ambiguous/failure/reconnect scenario, with deterministic fault injection and preserved reports.
 - Restart/recovery with open simulated/UAT positions is reconciled to authoritative venue state; the system stops for human intervention if reconciliation is incomplete.
 - Out-of-band kill switch, alert delivery, rate-limit handling, stale-feed stop, audit verifier, external anchor, and incident escalation are demonstrated end-to-end.
@@ -637,7 +643,7 @@ A stop should not assume that existing positions are flat. It must stop new entr
 
 The strategy risk mandate must define maximum single-position risk, portfolio exposure, concentration, per-day loss, peak-to-trough drawdown, expected shortfall, liquidity participation and maximum adverse slippage. The exact dollar amount cannot be inferred from the historical research or from a desired profit target. The policy should use explicit absolute caps as well as proportional limits.
 
-For initial live-pilot design only, review these conservative **draft ceilings** with the independent reviewer before use: Spot only, leverage 1.0, at most one position, per-trade planned loss <= 0.10% of pilot equity, daily realized+unrealized loss stop <= 0.50% of pilot equity, and pilot high-water drawdown stop <= 2.0%. These are not a recommendation that those amounts are safe; gaps, fees, market impact and exchange failure can exceed planned stops. If venue minimums prevent compliance, do not trade.
+The following ceilings were a Spot-only **historical draft** and are withdrawn for the current KDUS futures target. Do not apply them to futures, leverage, or margin. Any future pilot needs a product-specific risk policy and independent review; venue minimums that conflict with that policy mean NO_TRADE.
 
 ### 11.3 Portfolio allocation
 
@@ -653,15 +659,15 @@ Use equal-risk/strict capped baselines first. Covariance shrinkage and Bayesian 
 | 3 - Intelligence modules | Implement microstructure, regime, cross-market models and a transparent forecast ensemble. | Unit/integration tests, ablations and shadow evaluation; no execution permission. |
 | 4 - Adversarial validation | Freeze hypotheses; run purged walk-forward, final holdout, costs, bootstraps, DSR/PBO, stress, negative controls and independent reproduction. | Gates B and C pass; otherwise iterate or archive as failed/insufficient. |
 | 5 - Extended paper/shadow | Use existing PaperVenue/replay only after validating fill assumptions; collect natural market observations and lifecycle evidence. Public Render remains read-only. | Gate D passes; zero-entry/no-fill periods remain visible, never masked. |
-| 6 - Spot UAT and operations | Implement a Kraken Spot `Venue` adapter separately; run UAT order lifecycle, recovery, kill switch, monitoring, anchoring, security and operational drills. Keep Futures disabled. | Gate E passes with signed reports; production order code remains disabled until Gate F. |
-| 7 - Controlled live Spot pilot | Separate private service/release; explicit human authorization; small fixed capital cap; no leverage, no derivatives, no withdrawals, one instrument/position initially. | Gate F approved; staged order count/exposure caps and live monitoring verified. Any breach rolls back to disabled/paper. |
+| 6 - KDUS UAT and operations | Implement against the public US Perps FIX/SBE spec after selected-contract UAT availability, account entitlement, FCM/clearing, endpoint route, credentials/CompIDs, and provider schema access are confirmed; run UAT lifecycle, recovery, kill-switch, monitoring, audit, security and operations drills. | Account-provisioned UAT certification and Gate E pass with signed reports; production order code remains disabled until Gate F and confirmed production cutover. |
+| 7 - Conditional KDUS live pilot | Separate private service/release; exact product and contract, product-specific margin/funding/liquidation controls, confirmed production engine, explicit human authorization and private absolute capital cap. | Gate F approved; staged caps, reconciliation and live monitoring verified. Any breach disables orders and rolls back to paper. |
 | 8 - Controlled expansion or withdrawal | Expand instruments, notional, or order types only through a new evidence review. Revalidate after model, venue, fee, market or risk-policy change. | New approval for each material expansion; no automatic increase based on profits. |
 
 ### 12.1 Live-pilot rollout sequence
 
 1. Release candidate built from a clean, signed commit; verify SBOM and artifact hashes.
 2. Confirm read-only account state and exact balances; verify no open orders/positions before starting.
-3. Enable a single Spot instrument, single position, leverage 1.0, fixed maximum capital and trade cap.
+3. Enable only the exact provider-approved instrument and contract after its margin, funding, liquidation and minimum-size rules have been independently reviewed; set private absolute capital and exposure caps.
 4. Enable one small, human-supervised order only after explicit approval; verify exchange acknowledgement, execution stream, fill, fees, balance, position and audit event match.
 5. Reconcile after every order and at restart. A submission with unknown result blocks all duplicate submits until human/venue reconciliation.
 6. Review live slippage, fees, markouts, rejected/partial orders, outages and losses against paper assumptions. Suspend if out of tolerance.
@@ -700,7 +706,7 @@ Every report must identify source archive SHA-256, Git commit, package version, 
 
 1. Re-run v0.5.2 tests in a clean supported Python environment with `websockets==17.4`; preserve the report.
 2. Define and validate the canonical event schema and point-in-time dataset manifest.
-3. Collect a real network-connected Kraken Spot dataset; include trades and order-book depth before claiming microstructure intelligence.
+3. Collect versioned market data for research. Keep Kraken Spot data clearly labeled as context; do not present it as KDUS futures data. Add product-specific data only after the provider confirms the U.S. contract and feed.
 4. Add forecast memory and decision/abstention records through the existing `ta1.audit` chain.
 5. Establish baselines and preregister the first microstructure experiment.
 6. Build regime and cross-market studies only after timestamp alignment and sufficient sample depth.
@@ -727,4 +733,4 @@ Every report must identify source archive SHA-256, Git commit, package version, 
 
 ## Final policy statement
 
-AEGIS-7 remains a research and paper-trading system until every required gate has passed and a separate human authorization is recorded. Live Spot trading is included as a conditional future phase, not an enabled capability. Futures, leverage, and automated expansion remain disabled in this specification. No result in this document promises or guarantees financial gains.
+AEGIS-7 remains a research and paper-trading system until every required gate has passed and a separate human authorization is recorded. The earlier Spot-only pilot proposal is historical. The current requested target is KDUS Bitnomial-listed crypto perpetual futures. Public US Perps FIX/SBE and UAT specifications exist, but selected-contract UAT availability, account entitlement, onboarding, FCM/clearing, UAT certification, and production cutover remain unverified. No derivative order integration is enabled. No result in this document promises or guarantees financial gains.

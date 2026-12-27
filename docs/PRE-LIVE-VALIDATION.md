@@ -7,6 +7,12 @@ This document separates reproducible public evidence from private laboratory
 observations and lists the evidence still missing before a separate live
 decision could be considered.
 
+> **Historical status note:** sections 1–4 describe the v0.4.3 public baseline and
+> private test observations recorded at that time. The later v0.5.2 engineering changes
+> are summarized in section 5. For current implementation, KDUS API/UAT, and deployment
+> status, see `LIVE-READINESS-STATUS.md` and
+> `AEGIS-7-KRAKEN-US-FUTURES-READINESS-GATE-v1.0.md`.
+
 ## 1. Reproducible public evidence
 
 The sanitized MIT package contains deterministic simulated execution, risk
@@ -111,11 +117,11 @@ remains **NO-GO** on current public evidence:
 Passing automated checks is necessary but not sufficient. No order should be
 submitted merely because tests are green. Before any later real order, a human
 must explicitly approve the exact venue, instrument, maximum total capital,
-per-trade risk, leverage (spot 1.0 only for this safety posture), allowed order
+per-trade risk, product-specific leverage/margin limits, allowed order
 types and stop conditions. Keys must be trade-only with withdrawals disabled,
 and credentials must never be placed in this repository, prompts, logs or public
-issues. Starting capital of roughly $20 is not a validated risk budget or a
-promise of returns; losses and fees can consume it.
+issues. A desired starting balance is not a validated risk budget or a promise
+of returns; losses and fees can consume it.
 
 If evidence is missing, conflicting or unreproducible, the correct result is to
 remain offline/paper and report the gap.

@@ -128,3 +128,14 @@ report-only benchmark; this avoids publishing private parameter values.
 - Live submit/cancel/amend remain disabled.
 - Wheel built successfully with local build dependencies (`pip wheel --no-build-isolation`).
 - No live credentials were loaded; no network private calls or orders were made.
+
+## Readiness-branch update (2026-12-27; not a v0.5.3 release)
+
+- Added fail-closed handling for NaN/infinite evidence, invalid ranges, malformed approval
+  flags/policy values, and unexpected evidence/policy object types.
+- The complete branch suite passed **238 tests** in the exact-pin local environment:
+  CPython 3.12.10, pytest 9.2.0, websockets 17.4.
+- `git diff --check` passed. The current code change is commit `29bb3e1` on
+  `readiness/linear-production-path`.
+- This is a local readiness branch, not a tagged package release and not live-order
+  authorization. See `docs/LIVE-READINESS-STATUS.md` for current provider and Render facts.

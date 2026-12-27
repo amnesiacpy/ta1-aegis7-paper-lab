@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased readiness branch (2026-12-27; not a package release)
+
+- Hardened the evidence eligibility gate so non-finite metrics, invalid ranges, malformed
+  flags/policies, and unexpected object types return NO-GO.
+- Added regression coverage. The complete readiness branch suite passes 238 tests with the
+  project's Python 3.12, pytest 9.2.0, and websockets 17.4 pins.
+- Recorded the public US Perps FIX/SBE and UAT specifications, the account-specific
+  onboarding/entitlement gaps, and the new-engine cutover dependency. Corrected the Render
+  deployment status. No live trading capability or credential support was added.
+
 ## 0.5.2 — live-readiness hardening (not live-authorized)
 
 - Added Kraken Spot authenticated read-only REST client with monotonic nonce and HMAC-SHA512 signing.
