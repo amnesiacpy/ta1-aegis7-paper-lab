@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: aegis7-public-paper-demo
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: aegis7-audit-ledger
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: AEGIS_SYMBOLS
+        value: XXBTZUSD,ETHUSD,SOLUSD
+      - key: AEGIS_EQUITY
+        value: "100000"
+      - key: AEGIS_POLL_SECONDS
+        value: "15"
+      - key: AEGIS_AUDIT_PATH
+        value: /data/audit.jsonl
+      - key: AEGIS_ENABLE_UAT
+        value: "0"

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TA-1 AEGIS-7 public paper-mode demonstration">
+  <title>TA-1 AEGIS-7 | Public Paper Demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="top"><div><div class="eyebrow">TA-1 SYSTEMS</div><h1>AEGIS-7</h1><p>Market observation · paper simulation · audit transparency</p></div><div class="status"><span class="dot"></span><span id="health">Connecting…</span></div></header>
+  <main>
+    <section class="mode" aria-live="polite"><strong id="mode">PAPER_SIMULATED</strong><span>PUBLIC READ-ONLY DEMO</span><p>Kraken public Spot market data only. All positions, fills, equity and PnL shown here are simulated. No Kraken account, UAT, or live orders are connected.</p></section>
+    <section class="grid metrics">
+      <article class="panel"><label>Simulated equity</label><strong id="equity">—</strong><small>Starting paper balance: $100,000</small></article>
+      <article class="panel"><label>Cash</label><strong id="cash">—</strong><small>Simulated account cash</small></article>
+      <article class="panel"><label>Gross exposure</label><strong id="gross">—</strong><small>Relative to simulated equity</small></article>
+      <article class="panel"><label>Kill switch</label><strong id="kill">—</strong><small id="killReason">Restored from audit history</small></article>
+    </section>
+    <section class="panel"><div class="section-head"><div><h2>Market & paper positions</h2><p>Public Kraken Spot last prices; local simulated inventory.</p></div><span id="updated">Waiting for first tick</span></div><div class="table-wrap"><table><thead><tr><th>Pair</th><th>Last price (USD)</th><th>Paper quantity</th><th>Average entry</th><th>Market value</th><th>Unrealized PnL</th></tr></thead><tbody id="positions"><tr><td colspan="6">Waiting for public market data…</td></tr></tbody></table></div></section>
+    <section class="grid lower"><article class="panel"><h2>Risk snapshot</h2><p>Illustrative historical CVaR from this process’s sampled prices.</p><div id="risk">Waiting for enough observations (minimum 30).</div></article><article class="panel"><h2>Service health</h2><dl><dt>Last tick age</dt><dd id="tickAge">—</dd><dt>Poll status</dt><dd id="pollError">—</dd><dt>Audit sequence</dt><dd id="seq">—</dd><dt>API mode</dt><dd>PAPER_SIMULATED</dd></dl></article></section>
+    <section class="panel"><div class="section-head"><div><h2>Audit ledger tail</h2><p>Append-only JSONL with SHA-256 hash links.</p></div><a href="/api/audit/tail?n=100" target="_blank" rel="noopener">Open raw records ↗</a></div><pre id="audit">Loading audit records…</pre></section>
+    <footer><strong>Research demonstration only.</strong> The 5/20 SMA crossover and CVaR values are illustrative, not validated alpha or investment advice. The public service is read-only; POST execution and operator-control routes are disabled.</footer>
+  </main>
+</body></html>
