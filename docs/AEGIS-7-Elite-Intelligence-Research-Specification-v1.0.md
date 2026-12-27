@@ -8,6 +8,8 @@
 **License baseline:** MIT  
 **Operational posture:** Paper/research only; live-money status remains **NO-GO**
 
+> **Version note (2026-12-27):** The deep technical annex **v1.1** (`AEGIS-7-Elite-Intelligence-Research-Specification-v1.1.md`) extends this document with a deepened data ontology, event-time pipeline, model stack, normative interfaces, leakage controls, statistical testing protocols, execution realism, risk governance, observability, and conditional deployment pathway. Read it alongside this v1.0 baseline summary; all new work remains proposed and live-money status remains NO-GO.
+
 > **Purpose:** define a measurable path from the current AEGIS-7 research lab to a robust market-intelligence platform, with a conditional, separately authorized live Spot pilot only after all research, execution, security, operational, and human-approval gates pass. No return or profit is guaranteed or implied.
 
 ---
