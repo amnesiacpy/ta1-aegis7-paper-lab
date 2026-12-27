@@ -2,6 +2,8 @@
 
 ## Volume II: Deep Technical Annex
 
+> **Superseded:** v1.2 (`AEGIS-7-Elite-Intelligence-Research-Specification-v1.2.md`) supersedes this v1.1 deep technical annex and folds the accepted cross-review additions. Retained for history.
+
 | Field | Value |
 | --- | --- |
 | Document ID | AEGIS7-EIRS-1.1-DTA |
